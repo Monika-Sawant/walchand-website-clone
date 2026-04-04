@@ -1,0 +1,169 @@
+/* ========= GLOBAL RESET ========= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== COLORS (Matching WCE style) ===== */
+:root {
+  --primary-color: #0d2a67;
+  --secondary-color: #0056b3;
+  --accent-color: #e3a31f;
+  --text-color: #333;
+  --bg-light: #f9f9f9;
+
+  /* Extra variables used in alumni slider */
+  --primary: #0d2a67;
+  --secondary: #e3a31f;
+  --text-dark: #1f2937;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-dark);
+  background: var(--bg-light);
+  margin: 0;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: var(--primary-color);
+  padding: 12px;
+  color: white;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo img {
+  height: 50px;
+}
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+}
+.nav-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ===== HERO ===== */
+#hero {
+  background: url('../img/hero-bg.jpg') center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 110px 0;
+}
+#hero h2 {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+}
+#hero p {
+  font-size: 1.2rem;
+}
+
+/* ===== STATS ===== */
+#stats {
+  background: white;
+  padding: 30px 0;
+}
+.flex-center {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+.stat-box {
+  text-align: center;
+}
+.stat-box h3 {
+  font-size: 2rem;
+  color: var(--accent-color);
+}
+
+/* ===== SECTIONS & CARDS ===== */
+.section-padding {
+  padding: 3.5rem 1rem;
+}
+.card {
+  background: #fff;
+  border-radius: 0.5rem;
+  transition: box-shadow 0.3s ease;
+}
+.card:hover {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--primary-color);
+  color: white;
+  text-align: center;
+  padding: 14px;
+  font-size: 0.88rem;
+}
+
+
+
+
+/* ===== ALUMNI GRID FIX ===== */
+#alumniSlider {
+  display: grid !important;
+  grid-template-columns: repeat(4);
+  gap: 20px;
+  overflow: visible !important;  /* show all cards */
+  scroll-behavior: auto !important;
+  transform: none !important;
+}
+
+.alumni-card {
+  flex: none !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.alumni-card img {
+  width: 50%;
+  height: 100px;   /* fixed height for all */
+  object-fit: cover;  /* ensures uniform crop */
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.alumni-card h3 {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.alumni-card p {
+  font-size: 0.85rem;
+  color: gray;
+  margin-top: 4px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  #alumniSlider {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  #alumniSlider {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  #alumniSlider {
+    grid-template-columns: 1fr;
+  }
+}
