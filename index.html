@@ -1,297 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <title>Walchand College of Engineering, Sangli</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Walchand College of Engineering, Sangli | Official Clone</title>
+  <meta name="description"
+    content="Official website of Walchand College of Engineering, Sangli. Established in 1947, autonomous, NAAC accredited.">
 
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="script.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/animations.css">
 
-
-  <!-- Custom CSS (best & clean) -->
+  <!-- Fancy Background Styles & Cursor Styles -->
   <style>
-    :root {
-      --primary: #020381;
-      --secondary: #fcb900;
-    }
-
     body {
-      scroll-behavior: smooth;
+      background: #f4f7ff;
+      cursor: none;
     }
 
-    .hero-gradient {
-      background: linear-gradient(135deg, #020381 0%, #2874fc 100%);
+    /* Custom Cursor */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--secondary);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 10000;
+      transition: width 0.2s, height 0.2s, background-color 0.2s;
     }
 
-    .card-hover {
-      transition: all 0.3s ease;
+    .custom-cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      background: var(--secondary);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 10000;
     }
 
-    .card-hover:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    .custom-cursor.hover {
+      width: 40px;
+      height: 40px;
+      background-color: rgba(252, 185, 0, 0.2);
+    }
+
+    /* Interactive Background Grid */
+    .bg-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
     }
   </style>
 </head>
 
-<body class="font-sans text-gray-800">
+<body>
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-dot"></div>
+  <div class="bg-grid"></div>
 
-<!-- ================= HEADER ================= -->
-<header class="bg-[var(--primary)] text-white">
-  <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <img src="img/wce-logo.png" alt="WCE Logo" class="h-12"
-           alt="WCE Logo" class="h-12">
+  <!-- Loading Overlay -->
+  <div id="loading-screen" class="active">
+    <div class="saraswati-idol"></div>
+    <h2 style="margin-top: 2rem; color: var(--primary);">Walchand College of Engineering</h2>
+  </div>
+
+  <!-- Sidebar Overlay -->
+  <div id="sidebar-overlay"></div>
+
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <h2 style="font-size: 1.2rem;">Menu</h2>
+      <button class="close-btn" id="close-sidebar">&times;</button>
+    </div>
+    <ul class="nav-links">
+      <li class="nav-item active" data-path="/">🏠 Home</li>
+      <li class="nav-item" data-path="/academics">📚 Academics</li>
+      <li class="nav-item" data-path="/admissions">🎓 Admissions</li>
+      <li class="nav-item" data-path="/clubs">🎸 Club Culture</li>
+      <li class="nav-item" data-path="/history">📜 History (Legacy)</li>
+      <li class="nav-item" data-path="/alumni">👔 Alumni</li>
+      <li class="nav-item" data-path="/campus">📍 Campus Map</li>
+      <li class="nav-item" data-path="/social">🏅 Sports & Social</li>
+      <li class="nav-item" data-path="/coders">💻 Coders Leaderboard</li>
+      <li class="nav-item" data-path="/lostfound">🔍 Lost & Found</li>
+      <li class="nav-item" data-path="/officials">🏛️ Officials (NBA/NAAC)</li>
+      <li class="nav-item" data-path="/services">🌐 Online Services</li>
+    </ul>
+  </nav>
+
+  <!-- Top Navbar -->
+  <header class="top-navbar">
+    <button class="hamburger-btn" id="open-sidebar">
+      <!-- SVG Menu Icon -->
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12h18M3 6h18M3 18h18" />
+      </svg>
+    </button>
+    <div class="brand-section" id="nav-brand" data-path="/">
+      <img src="https://walchandsangli.ac.in/wp-content/uploads/2021/03/wce-logo.png" alt="WCE Logo"
+        onerror="this.src='img/wce-logo.png'">
       <div>
-        <h1 class="font-semibold leading-tight">Walchand College of Engineering</h1>
-        <p class="text-sm text-gray-200">Sangli</p>
+        <h1>Walchand College of Engineering</h1>
+        <p>Sangli | Established 1947</p>
       </div>
     </div>
+  </header>
 
-    <nav class="hidden lg:flex gap-6 text-sm">
-      <!-- ADD IDs TO NAV -->
-<nav class="hidden lg:flex gap-6 text-sm">
-  <a href="#hero" class="hover:text-[var(--secondary)]">Home</a>
-  <a href="#alumni" class="hover:text-[var(--secondary)]">Alumni</a>
-  <a href="#campus" class="hover:text-[var(--secondary)]">Campus Life</a>
-  <a href="#leadership" class="hover:text-[var(--secondary)]">Leadership</a>
-</nav>
-    </nav>
+  <!-- Main Application Root -->
+  <main id="app-root"></main>
+
+  <!-- Chatbot -->
+  <div id="chatbot-container">
+    <div class="chat-window" id="chat-window">
+      <div class="chat-header">
+        <span style="font-weight: bold;">WCE Support Bot</span>
+        <button id="close-chat"
+          style="background:none; border:none; color:white; font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-bubble bot">Hello! I am your WCE Assistant. How can I help you regarding admissions,
+          placements, or campus today?</div>
+      </div>
+      <div class="chat-input" id="chat-form">
+        <input type="text" id="chat-input-msg" placeholder="Ask a question..." autocomplete="off">
+        <button type="submit" id="chat-send">Send</button>
+      </div>
+    </div>
+    <div class="chat-toggle" id="chat-toggle"><i class="fa-solid fa-message"></i></div>
   </div>
-</header>
 
-<!-- ================= HERO / PLACEMENTS ================= -->
-<section class="relative hero-gradient text-white">
-  <div class="absolute inset-0">
-    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1"
-         class="w-full h-full object-cover opacity-20">
-  </div>
+  <script src="js/bundle.js"></script>
+  <script src="js/script.js"></script>
 
-  <div class="relative max-w-7xl mx-auto px-4 py-28 text-center">
-    <h2 class="text-4xl md:text-5xl font-bold mb-4">
-      Shaping Engineers Since 1947
-    </h2>
-    <p class="max-w-3xl mx-auto text-lg mb-10">
-      Autonomous | NAAC Accredited | Global Alumni Network
-    </p>
+  <script>
+    // Custom Cursor Logic
+    const cursor = document.querySelector('.custom-cursor');
+    const cursorDot = document.querySelector('.custom-cursor-dot');
 
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
-      <div class="bg-white text-[var(--primary)] p-6 rounded-lg card-hover">
-        <h3 class="text-3xl font-bold text-[var(--secondary)]">95%</h3>
-        <p class="mt-2 font-medium">Placement Rate</p>
-      </div>
-      <div class="bg-white text-[var(--primary)] p-6 rounded-lg card-hover">
-        <h3 class="text-3xl font-bold text-[var(--secondary)]">₹25 LPA</h3>
-        <p class="mt-2 font-medium">Highest Package</p>
-      </div>
-      <div class="bg-white text-[var(--primary)] p-6 rounded-lg card-hover">
-        <h3 class="text-3xl font-bold text-[var(--secondary)]">150+</h3>
-        <p class="mt-2 font-medium">Recruiters</p>
-      </div>
-    </div>
-  </div>
-</section>
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      cursorDot.style.left = e.clientX + 'px';
+      cursorDot.style.top = e.clientY + 'px';
+    });
 
-<section id="alumni" class="py-20 bg-gray-50">
-  <div class="max-w-7xl mx-auto px-4">
+    document.addEventListener('mousedown', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(0.8)';
+    });
 
-    <!-- Heading -->
-    <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold text-[var(--primary)]">
-        Empowering Global Changemakers
-      </h2>
-      <p class="text-lg mt-2 font-semibold text-gray-700">
-        "Our Alumni, Our Pride"
-      </p>
-    </div>
+    document.addEventListener('mouseup', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
 
-    <!-- ALUMNI GRID -->
-    <div id="alumniGrid" class="grid gap-6 grid-cols-4 md:grid-cols-3 sm:grid-cols-2 xs:grid-cols-1">
+    // Add hover effect for clickable elements
+    document.querySelectorAll('a, button, .nav-item, .brand-section, .hover-lift, .card-hover').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
 
-      <div class="alumni-card">
-        <img src="https://walchandsangli.ac.in/wp-content/uploads/Alhad-Apte-1.png" alt="Alhad Apte">
-        <h3>Alhad Apte</h3>
-        <p>Ex Chief, NTRO & Advisor to PM</p>
-      </div>
+    // Periodically re-attach hover events to newly loaded chunks in SPA
+    const observer = new MutationObserver(() => {
+      document.querySelectorAll('a, button, .nav-item, .brand-section, .hover-lift, .card-hover').forEach(el => {
+        if (!el.dataset.cursorBound) {
+          el.dataset.cursorBound = "true";
+          el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+          el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        }
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
 
-      <div class="alumni-card">
-        <img src="https://walchandsangli.ac.in/wp-content/uploads/Late-Subhash-Awale-v1-2.jpg" alt="Late Subhash Awale">
-        <h3>Late Subhash Awale</h3>
-        <p>Architect of IITs & AICTE</p>
-      </div>
-
-      
-
-      <div class="alumni-card">
-        <img src="https://walchandsangli.ac.in/wp-content/uploads/suumit-shah-v1.jpg" alt="Suumit Shah">
-        <h3>Sumit Shah</h3>
-        <p>CEO, Dukaan</p>
-      </div>
-
-      <div class="alumni-card">
-        <img src="https://walchandsangli.ac.in/wp-content/uploads/leena-nair-scaled-e1752047102312.jpg" alt="Leena Nair">
-        <h3>Leena Nair</h3>
-        <p>CEO, Chanel</p>
-      </div>
-
-      <div class="alumni-card">
-        <img src="https://walchandsangli.ac.in/wp-content/uploads/pradip-marathe-cotton-king-v1.jpg" alt="Pradip Marathe">
-        <h3>Pradip Marathe</h3>
-        <p>Founder, Cotton King</p>
-      </div>
-
-      <!-- <div class="alumni-card">
-        <img src="https://walchandsangli.ac.in/wp-content/uploads/Dr.-Sadanand-Joshi.png" alt="Dr. Sadanand Joshi">
-        <h3>Dr. Sadanand Joshi</h3>
-        <p>President, JTI USA</p>
-      </div> -->
-
-      <div class="alumni-card">
-        <img src="https://walchandsangli.ac.in/wp-content/uploads/BHASKAR-SAWANT-IAS-v1.jpeg" alt="Bhaskar Sawant">
-        <h3>Bhaskar Sawant</h3>
-        <p>IAS Officer</p>
-      </div>
-
-      <!-- <div class="alumni-card">
-        <img src="https://walchandsangli.ac.in/wp-content/uploads/Abhijeet-Pawar-1-v1.jpeg" alt="Abhijeet Pawar">
-        <h3>Abhijeet Pawar</h3>
-        <p>MD, Sakal Media Group</p>
-      </div> -->
-
-    </div>
-  </div>
-</section>
-    <!-- PLACEMENT SECTION -->
-    <div class="mt-20 text-center">
-      <h3 class="text-3xl font-bold text-[var(--primary)]">
-        Excellence in Campus Placements
-      </h3>
-      <p class="text-gray-600 mt-2">
-        Launching Careers, Transforming Futures
-      </p>
-    </div>
-
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10 text-center">
-      <div class="bg-white p-5 rounded-xl shadow">
-        <h3 class="text-2xl font-bold text-[var(--secondary)]">₹1.5 CR</h3>
-        <p>Highest Off Campus Package</p>
-      </div>
-
-      <div class="bg-white p-5 rounded-xl shadow">
-        <h3 class="text-2xl font-bold text-[var(--secondary)]">₹12 LPA</h3>
-        <p>Average Package</p>
-      </div>
-
-      <div class="bg-white p-5 rounded-xl shadow">
-        <h3 class="text-2xl font-bold text-[var(--secondary)]">300+</h3>
-        <p>Companies</p>
-      </div>
-
-      <div class="bg-white p-5 rounded-xl shadow">
-        <h3 class="text-2xl font-bold text-[var(--secondary)]">100%</h3>
-        <p>Placement Support</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ================= CAMPUS LIFE ================= -->
-<section id="campus" class="py-20 bg-white">
-  <div class="max-w-7xl mx-auto px-4">
-
-    <!-- Heading -->
-    <div class="text-center mb-14">
-      <h2 class="text-4xl font-bold text-[var(--primary)]">Campus Life</h2>
-      <p class="text-gray-600 mt-3 text-lg">
-        A vibrant ecosystem of learning, innovation, and student experiences
-      </p>
-    </div>
-
-    <!-- Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-
-      <!-- Library -->
-      <div class="bg-gray-50 rounded-xl overflow-hidden card-hover">
-        <img src="https://static.toiimg.com/thumb/msid-64468390,width-1280,height-720,resizemode-4/64468390.jpg"
-             class="h-48 w-full object-cover">
-        <div class="p-5">
-          <h3 class="font-semibold text-lg text-[var(--primary)]">Central Library</h3>
-          <p class="text-sm text-gray-600 mt-2">
-            A hub of knowledge with extensive digital and physical resources supporting academic excellence.
-          </p>
-        </div>
-      </div>
-
-      <!-- Hostel -->
-      <div class="bg-gray-50 rounded-xl overflow-hidden card-hover">
-        <img src="https://image-static.collegedunia.com/public/college_data/images/campusimage/15513_cyber%20hostel.webp"
-             class="h-48 w-full object-cover">
-        <div class="p-5">
-          <h3 class="font-semibold text-lg text-[var(--primary)]">Hostel Life</h3>
-          <p class="text-sm text-gray-600 mt-2">
-            Safe, comfortable, and vibrant residential facilities fostering friendships and growth.
-          </p>
-        </div>
-      </div>
-
-      <!-- Sports -->
-      <div class="bg-gray-50 rounded-xl overflow-hidden card-hover">
-        <img src="https://www.joonsquare.com/usermanage/image/business/walchand-college-of-engineering-sangli-13934/walchand-college-of-engineering-sangli-walchand-college-004.jpg"
-             class="h-48 w-full object-cover">
-        <div class="p-5">
-          <h3 class="font-semibold text-lg text-[var(--primary)]">Sports & Fitness</h3>
-          <p class="text-sm text-gray-600 mt-2">
-            State-of-the-art indoor and outdoor sports facilities promoting physical well-being.
-          </p>
-        </div>
-      </div>
-
-      <!-- Clubs -->
-      <div class="bg-gray-50 rounded-xl overflow-hidden card-hover">
-        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
-             class="h-48 w-full object-cover">
-        <div class="p-5">
-          <h3 class="font-semibold text-lg text-[var(--primary)]">Clubs & Societies</h3>
-          <p class="text-sm text-gray-600 mt-2">
-            Diverse technical and cultural clubs that nurture creativity, leadership, and teamwork.
-          </p>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Extra Highlight Row -->
-    <div class="mt-16 grid md:grid-cols-3 gap-8 text-center">
-
-      <div class="p-6 bg-[var(--primary)] text-white rounded-xl card-hover">
-        <h3 class="text-2xl font-bold">50+</h3>
-        <p class="mt-2 text-sm">Active Student Clubs</p>
-      </div>
-
-      <div class="p-6 bg-[var(--secondary)] text-white rounded-xl card-hover">
-        <h3 class="text-2xl font-bold">20+</h3>
-        <p class="mt-2 text-sm">Annual Events & Fests</p>
-      </div>
-
-      <div class="p-6 bg-gray-800 text-white rounded-xl card-hover">
-        <h3 class="text-2xl font-bold">24x7</h3>
-        <p class="mt-2 text-sm">Campus Connectivity</p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer class="bg-[var(--primary)] text-white py-6 text-center">
-  <p class="text-sm text-gray-200">
-    © 2025 Walchand College of Engineering, Sangli
-  </p>
-</footer>
-
+  </script>
 </body>
+
 </html>

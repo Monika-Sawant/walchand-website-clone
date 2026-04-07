@@ -1,0 +1,111 @@
+/* Animation library */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.fade-in-stagger {
+  opacity: 0;
+}
+
+.slide-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.slide-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Slideshow Text Effect */
+.word-reveal-container {
+  display: inline-block;
+}
+
+.word-reveal span {
+  opacity: 0;
+  transform: translateY(10px);
+  display: inline-block;
+  animation: wordFadeIn 0.3s forwards;
+  margin-right: 0.25em;
+  /* spacing for words */
+}
+
+@keyframes wordFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sliding logos */
+@keyframes slideLogos {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.logos-slider {
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--bg-white);
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.logos-track {
+  display: inline-block;
+  animation: slideLogos 20s linear infinite;
+}
+
+.logos-track img {
+  height: 50px;
+  margin: 0 40px;
+  vertical-align: middle;
+  filter: grayscale(100%);
+  transition: filter 0.3s;
+}
+
+.logos-track img:hover {
+  filter: grayscale(0%);
+}

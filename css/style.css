@@ -33,19 +33,23 @@ header {
   padding: 12px;
   color: white;
 }
+
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+
 .logo img {
   height: 50px;
 }
+
 .nav-menu ul {
   list-style: none;
   display: flex;
   gap: 18px;
 }
+
 .nav-menu a {
   color: #fff;
   text-decoration: none;
@@ -59,10 +63,12 @@ header {
   text-align: center;
   padding: 110px 0;
 }
+
 #hero h2 {
   font-size: 2.8rem;
   margin-bottom: 12px;
 }
+
 #hero p {
   font-size: 1.2rem;
 }
@@ -72,14 +78,17 @@ header {
   background: white;
   padding: 30px 0;
 }
+
 .flex-center {
   display: flex;
   gap: 30px;
   justify-content: center;
 }
+
 .stat-box {
   text-align: center;
 }
+
 .stat-box h3 {
   font-size: 2rem;
   color: var(--accent-color);
@@ -89,13 +98,15 @@ header {
 .section-padding {
   padding: 3.5rem 1rem;
 }
+
 .card {
   background: #fff;
   border-radius: 0.5rem;
   transition: box-shadow 0.3s ease;
 }
+
 .card:hover {
-  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
 /* ===== FOOTER ===== */
@@ -111,11 +122,14 @@ footer {
 
 
 /* ===== ALUMNI GRID FIX ===== */
+
+
 #alumniSlider {
   display: grid !important;
   grid-template-columns: repeat(4);
   gap: 20px;
-  overflow: visible !important;  /* show all cards */
+  overflow: visible !important;
+  /* show all cards */
   scroll-behavior: auto !important;
   transform: none !important;
 }
@@ -133,8 +147,10 @@ footer {
 
 .alumni-card img {
   width: 50%;
-  height: 100px;   /* fixed height for all */
-  object-fit: cover;  /* ensures uniform crop */
+  height: 100px;
+  /* fixed height for all */
+  object-fit: cover;
+  /* ensures uniform crop */
   border-radius: 8px;
   margin-bottom: 8px;
 }
@@ -157,13 +173,298 @@ footer {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
 @media (max-width: 768px) {
   #alumniSlider {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
 @media (max-width: 480px) {
   #alumniSlider {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ================= NEW SECTIONS STYLING ================= */
+
+/* ================= GLOBAL MODERN LOOK ================= */
+
+/* Background upgrade */
+body {
+  background: #f4f7ff;
+}
+
+/* Section spacing */
+section {
+  padding: 100px 0;
+  position: relative;
+}
+
+/* Headings (strong visual focus) */
+h2 {
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* Stylish underline */
+h2::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--secondary), #ffdd57);
+  display: block;
+  margin-top: 10px;
+  border-radius: 2px;
+}
+
+/* ================= ABOUT VIDEO ================= */
+
+.about-video {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* glowing border */
+.about-video::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  background: linear-gradient(45deg, var(--secondary), var(--primary));
+  z-index: -1;
+}
+
+/* iframe full cover */
+.about-video iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ================= DEPARTMENTS (VIBRANT CARDS) ================= */
+
+#departments {
+  background: linear-gradient(135deg, #eef2ff, #ffffff);
+}
+
+/* Cards */
+#departments .grid div {
+  background: linear-gradient(135deg, #ffffff, #f8faff);
+  border-radius: 16px;
+  padding: 22px;
+  font-weight: 700;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.colorit {
+  background-color: aquamarine !important;
+  color: brown !important;
+}
+
+/* gradient glow effect */
+#departments .grid div::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(0, 86, 255, 0.3), transparent);
+  top: -150%;
+  left: -150%;
+  transition: 0.6s;
+}
+
+#departments .grid div:hover::before {
+  top: 0;
+  left: 0;
+}
+
+/* main hover */
+#departments .grid div:hover {
+  transform: translateY(-10px) scale(1.05);
+  background: linear-gradient(135deg, var(--primary), #3b82f6);
+  color: white;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ================= ACHIEVEMENTS ================= */
+
+.shadow {
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffff, #f3f6ff);
+  padding: 20px;
+}
+
+/* hover effect */
+.shadow:hover {
+  transform: translateY(-12px) scale(1.05);
+  background: linear-gradient(135deg, var(--primary), #3b82f6);
+  color: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* numbers highlight */
+.shadow h3 {
+  font-size: 2.5rem;
+  color: var(--secondary);
+}
+
+/* ================= NEWS ================= */
+
+.space-y-4 div {
+  background: linear-gradient(135deg, #ffffff, #f9fbff);
+  border-left: 6px solid var(--secondary);
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* hover */
+.space-y-4 div:hover {
+  transform: translateX(12px);
+  background: linear-gradient(135deg, var(--primary), #2563eb);
+  color: white;
+}
+
+
+
+/* ================= CONTACT ================= */
+
+form input,
+form textarea {
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  padding: 12px;
+  background: #fff;
+}
+
+/* focus glow */
+form input:focus,
+form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(2, 3, 129, 0.3);
+}
+
+/* button */
+form button {
+  background: linear-gradient(135deg, var(--primary), #2563eb);
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 12px 20px;
+}
+
+/* button hover */
+form button:hover {
+  background: linear-gradient(135deg, var(--secondary), #ffd166);
+  color: black;
+  transform: scale(1.08);
+}
+
+/* ================= GLOBAL CARD EFFECT ================= */
+
+.card-hover {
+  border-radius: 16px;
+}
+
+.card-hover:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ================= SMOOTH ANIMATION ================= */
+
+section {
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+  .about-video {
+    height: 240px;
+  }
+}
+
+/* ===== Latest Notices Section ===== */
+#notices {
+  background: #f0f4f8;
+  /* subtle light blue */
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#notices h2 {
+  font-size: 2.5rem;
+  color: #0d2a67;
+  /* deep blue */
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.notice-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.notice-card {
+  background: white;
+  border-left: 6px solid #e3a31f;
+  /* accent color */
+  padding: 15px 20px;
+  width: 300px;
+  /* compact width */
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.notice-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+}
+
+.notice-card h3 {
+  font-size: 1.1rem;
+  color: #0d2a67;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.notice-card p {
+  font-size: 0.9rem;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 768px) {
+  .notice-container {
+    flex-direction: column;
+    align-items: center;
   }
 }

@@ -81,3 +81,11 @@ function slideLeft() {
     behavior: "smooth"
   });
 }
+
+// Notice auto scroll (optional)
+setInterval(() => {
+  const notices = document.querySelectorAll(".space-y-4 div");
+  if (notices.length > 0) {
+    notices[0].parentNode.appendChild(notices[0]);
+  }
+}, 3000);
