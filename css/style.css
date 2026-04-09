@@ -468,3 +468,29 @@ section {
     align-items: center;
   }
 }
+
+/* ===== LOGO SLIDER ===== */
+.logos-track {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  padding: 1rem 0;
+}
+
+.logos-track img {
+  height: 40px;
+  width: auto;
+  filter: grayscale(100%) opacity(0.6);
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.logos-track img:hover {
+  filter: grayscale(0%) opacity(1);
+  transform: scale(1.15);
+}
+
+@keyframes slideLogos {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

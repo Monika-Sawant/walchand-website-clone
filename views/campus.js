@@ -1,158 +1,160 @@
 const CampusView = () => `
-  <div class="container section-py">
-    
-    <div class="text-center mb-4 fade-in">
-      <h2 style="font-size: 3rem; margin-bottom: 1rem;">Explore Our Campus</h2>
-      <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto;">
-        From the serene Ganpati Mandir to the bustling IT Hut, WCE is a world in itself.
-      </p>
+  <div style="position:relative; width:100%; height:60vh; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+    <video autoplay muted loop id="bg-video" style="position:absolute; min-width:100%; min-height:100%; z-index:-1; object-fit:cover; filter: brightness(0.6);">
+      <source src="videoplayback.mp4" type="video/mp4">
+    </video>
+    <div class="text-center fade-in" style="z-index:1; color:white;">
+      <h1 style="font-size:4.5rem; color:white; font-weight:900; letter-spacing:-2px; text-shadow:0 10px 30px rgba(0,0,0,0.5);">Campus Heritage</h1>
+      <p style="font-size:1.5rem; font-weight:300; max-width:700px; margin:0 auto; color:rgba(255,255,255,0.9);">Explore the 100+ acre legacy of Walchand College of Engineering</p>
     </div>
-
-    <!-- Subpage overlay (hidden by default) -->
-    <div id="location-subpage" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:white; z-index:9000; overflow-y:auto; display:none; opacity:0; transition: opacity 0.3s ease;">
-      <div class="container section-py" style="position:relative; margin-top: 50px;">
-        <button id="close-location" class="btn-primary" style="position:absolute; top:20px; left:20px; border-radius:50%; width:40px; height:40px; padding:0; display:flex; align-items:center; justify-content:center;">&times;</button>
-        <div id="location-content"></div>
-      </div>
-    </div>
-
-    <!-- Search Bar -->
-    <div class="fade-in" style="max-width: 600px; margin: 0 auto 3rem auto; position:relative;">
-      <input type="text" id="campus-search" placeholder="Search locations (e.g., Hostel, Canteen, Tilak Hall)..." style="width:100%; padding: 1.2rem 1.5rem; border-radius: 30px; border: 2px solid #eee; outline: none; font-size: 1.1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-      <span style="position:absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 1.2rem;">🔍</span>
-    </div>
-
-    <!-- Image Grid -->
-    <div class="grid-3 fade-in" id="campus-grid" style="animation-delay: 0.2s;">
-      
-      <!-- Card 1 -->
-      <div class="campus-card hover-lift" data-name="ganpati mandir" data-id="mandir" style="border-radius: 16px; overflow:hidden; background:white; box-shadow: 0 10px 20px rgba(0,0,0,0.05); cursor:pointer;">
-        <div style="height: 200px; background: url('https://images.unsplash.com/photo-1548625361-ec85741006eb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60') center/cover;"></div>
-        <div style="padding: 1.5rem;">
-          <h3 style="color:var(--primary); margin-bottom: 0.5rem;">Ganpati Mandir</h3>
-          <p style="color:var(--text-muted); font-size: 0.9rem;">The serene spiritual heart of our campus.</p>
-        </div>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="campus-card hover-lift" data-name="cyber hostel" data-id="hostel" style="border-radius: 16px; overflow:hidden; background:white; box-shadow: 0 10px 20px rgba(0,0,0,0.05); cursor:pointer;">
-        <div style="height: 200px; background: url('https://image-static.collegedunia.com/public/college_data/images/campusimage/15513_cyber%20hostel.webp') center/cover;"></div>
-        <div style="padding: 1.5rem;">
-          <h3 style="color:var(--primary); margin-bottom: 0.5rem;">Hostels (D1-D8, Cyber)</h3>
-          <p style="color:var(--text-muted); font-size: 0.9rem;">Modern residential facilities for students.</p>
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="campus-card hover-lift" data-name="tilak hall" data-id="tilak" style="border-radius: 16px; overflow:hidden; background:white; box-shadow: 0 10px 20px rgba(0,0,0,0.05); cursor:pointer;">
-        <div style="height: 200px; background: url('https://static.toiimg.com/thumb/msid-64468390,width-1280,height-720,resizemode-4/64468390.jpg') center/cover;"></div>
-        <div style="padding: 1.5rem;">
-          <h3 style="color:var(--primary); margin-bottom: 0.5rem;">Tilak Hall</h3>
-          <p style="color:var(--text-muted); font-size: 0.9rem;">The iconic auditorium hosting major events.</p>
-        </div>
-      </div>
-
-      <!-- Card 4 -->
-      <div class="campus-card hover-lift" data-name="it hut" data-id="ithut" style="border-radius: 16px; overflow:hidden; background:white; box-shadow: 0 10px 20px rgba(0,0,0,0.05); cursor:pointer;">
-        <div style="height: 200px; background: url('https://images.unsplash.com/photo-1497215848122-330110d3e14c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60') center/cover;"></div>
-        <div style="padding: 1.5rem;">
-          <h3 style="color:var(--primary); margin-bottom: 0.5rem;">IT Hut</h3>
-          <p style="color:var(--text-muted); font-size: 0.9rem;">A coder's paradise for late-night hackathons.</p>
-        </div>
-      </div>
-
-      <!-- Card 5 -->
-      <div class="campus-card hover-lift" data-name="canteen mess" data-id="canteen" style="border-radius: 16px; overflow:hidden; background:white; box-shadow: 0 10px 20px rgba(0,0,0,0.05); cursor:pointer;">
-        <div style="height: 200px; background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60') center/cover;"></div>
-        <div style="padding: 1.5rem;">
-          <h3 style="color:var(--primary); margin-bottom: 0.5rem;">Canteen & Mess</h3>
-          <p style="color:var(--text-muted); font-size: 0.9rem;">Where the best campus conversations happen.</p>
-        </div>
-      </div>
-
-    </div>
-
   </div>
+
+  <div class="container section-py">
+    <!-- Navigation Tabs -->
+    <div style="display:flex; justify-content:center; gap:10px; margin-bottom:4rem; flex-wrap:wrap;">
+        <button class="campus-tab active" onclick="showCampusTab('historical')">📜 Historical Places</button>
+        <button class="campus-tab" onclick="showCampusTab('academic')">🏛️ Academic Buildings</button>
+        <button class="campus-tab" onclick="showCampusTab('infra')">🏗️ Infrastructure</button>
+        <button class="campus-tab" onclick="showCampusTab('diploma')">🎓 Diploma Wing</button>
+    </div>
+
+    <!-- Historical Places Section -->
+    <div id="tab-historical" class="campus-content-section active">
+        <h2 style="font-size:2.5rem; margin-bottom:2rem; text-align:center;">Iconic Heritage Sites</h2>
+        <div class="grid-3">
+            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
+                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Main-Building.jpg" style="width:100%; height:250px; object-fit:cover;">
+                <div style="padding:1.5rem;">
+                    <h3 style="margin-bottom:0.5rem;">Main Building (1947)</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);">The architectural soul of WCE, symbolizing our foundation and academic rigor since independence.</p>
+                </div>
+            </div>
+            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
+                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Tilak-Hall.jpg" style="width:100%; height:250px; object-fit:cover;">
+                <div style="padding:1.5rem;">
+                    <h3 style="margin-bottom:0.5rem;">Tilak Hall</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);">A historic auditorium that has hosted noble thinkers, visionary leaders, and legendary cultural events.</p>
+                </div>
+            </div>
+            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
+                <img src="https://walchandsangli.ac.in/wp-content/uploads/Ganesh-Temple.jpeg" style="width:100%; height:250px; object-fit:cover;">
+                <div style="padding:1.5rem;">
+                    <h3 style="margin-bottom:0.5rem;">Ganpati Mandir</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted);">A serene landmark within the campus, offering spiritual solace to students and faculty alike.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic Buildings -->
+    <div id="tab-academic" class="campus-content-section">
+        <h2 style="font-size:2.5rem; margin-bottom:2rem; text-align:center;">Centers of Learning</h2>
+        <div class="grid-2">
+            <div class="hover-lift" style="display:flex; background:white; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.05);">
+                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Library.jpg" style="width:250px; height:auto; object-fit:cover;">
+                <div style="padding:2rem;">
+                    <h3 style="color:var(--primary);">Ajit Gulabchand Central Library</h3>
+                    <p style="color:var(--text-muted);">One of the largest technical libraries in Asia, housing over 1,00,000+ volumes and digital resources.</p>
+                </div>
+            </div>
+            <div class="hover-lift" style="display:flex; background:white; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.05);">
+                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/IT-Hut.jpg" style="width:250px; height:auto; object-fit:cover;">
+                <div style="padding:2rem;">
+                    <h3 style="color:var(--primary);">IT Hut & Computing Centers</h3>
+                    <p style="color:var(--text-muted);">Cutting-edge labs equipped with high-speed computing and research facilities for IT excellence.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Infrastructure -->
+    <div id="tab-infra" class="campus-content-section">
+        <h2 style="font-size:2.5rem; margin-bottom:2rem; text-align:center;">Modern Infrastructure</h2>
+        <div class="grid-3">
+             <div class="glass-effect" style="padding:2rem; border-radius:20px; text-align:center;">
+                <i class="fa-solid fa-wifi" style="font-size:3rem; color:var(--primary); margin-bottom:1rem;"></i>
+                <h3>Campus-wide WiFi</h3>
+                <p>Seamless connectivity across 100+ acres for research and learning.</p>
+             </div>
+             <div class="glass-effect" style="padding:2rem; border-radius:20px; text-align:center;">
+                <i class="fa-solid fa-bolt" style="font-size:3rem; color:var(--secondary); margin-bottom:1rem;"></i>
+                <h3>24/7 Power Backup</h3>
+                <p>Continuous power supply ensuring no interruption in research and labs.</p>
+             </div>
+             <div class="glass-effect" style="padding:2rem; border-radius:20px; text-align:center;">
+                <i class="fa-solid fa-flask" style="font-size:3rem; color:var(--accent); margin-bottom:1rem;"></i>
+                <h3>Specialized Labs</h3>
+                <p>NABL accredited labs for testing and multidisciplinary research.</p>
+             </div>
+        </div>
+    </div>
+
+    <!-- Diploma Wing -->
+    <div id="tab-diploma" class="campus-content-section">
+        <div class="glass-effect" style="padding:4rem; border-radius:30px; display:flex; align-items:center; gap:3rem;">
+            <div style="flex:1;">
+                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Diploma-Wing.jpg" style="width:100%; border-radius:20px; box-shadow:0 20px 40px rgba(0,0,0,0.1);">
+            </div>
+            <div style="flex:1;">
+                <h2 style="font-size:2.5rem; color:var(--primary); margin-bottom:1.5rem;">The Diploma Wing</h2>
+                <p style="font-size:1.1rem; line-height:1.8; color:var(--text-muted); margin-bottom:2rem;">
+                    The Diploma Wing of WCE is the oldest polytechnic institute in Maharashtra, established with the vision of providing skilled technical manpower to the nation. 
+                    It operates within the same 100-acre campus, benefiting from all central facilities and legacy.
+                </p>
+                <div style="display:flex; gap:1.5rem;">
+                    <div style="background:var(--primary); color:white; padding:1rem 2rem; border-radius:15px; text-align:center;">
+                        <b style="font-size:1.5rem;">1955</b>
+                        <p style="font-size:0.8rem; margin:0;">Estd. Year</p>
+                    </div>
+                    <div style="background:var(--secondary); color:var(--primary); padding:1rem 2rem; border-radius:15px; text-align:center;">
+                        <b style="font-size:1.5rem;">5+</b>
+                        <p style="font-size:0.8rem; margin:0;">Departments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <style>
+    .campus-tab {
+        padding: 12px 25px;
+        border: 2px solid var(--border-muted);
+        background: transparent;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        color: var(--text-muted);
+    }
+    .campus-tab:hover, .campus-tab.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        box-shadow: 0 10px 20px rgba(10, 11, 91, 0.2);
+    }
+    .campus-content-section {
+        display: none;
+        animation: fadeIn 0.5s ease;
+    }
+    .campus-content-section.active {
+        display: block;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 `;
 
 CampusView.init = () => {
-  const searchInput = document.getElementById('campus-search');
-  const cards = document.querySelectorAll('.campus-card');
-
-  // Search functionality
-  searchInput.addEventListener('input', (e) => {
-    const val = e.target.value.toLowerCase().trim();
-    cards.forEach(card => {
-      const name = card.getAttribute('data-name');
-      if (name.includes(val)) {
-        card.style.display = 'block';
-      } else {
-        card.style.display = 'none';
-      }
-    });
-  });
-
-  // Modal Functionality for Subpage
-  const modal = document.getElementById('location-subpage');
-  const modalContent = document.getElementById('location-content');
-  const closeModal = document.getElementById('close-location');
-
-  const locationData = {
-    'hostel': `
-      <div style="max-width:800px; margin:0 auto; animation: slideUp 0.5s ease;">
-        <img src="https://image-static.collegedunia.com/public/college_data/images/campusimage/15513_cyber%20hostel.webp" style="width:100%; height:400px; object-fit:cover; border-radius:16px; margin-bottom:2rem;">
-        <h2 style="font-size: 2.5rem; color:var(--primary); margin-bottom:1rem;">Cyber & D-Block Hostels</h2>
-        <p style="font-size:1.1rem; color:var(--text-muted); margin-bottom:2rem;">WCE provides excellent residential facilities for both boys and girls. The cyber hostel is known for its high-speed connectivity and modern amenities.</p>
+    window.showCampusTab = (tabId) => {
+        document.querySelectorAll('.campus-content-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.campus-tab').forEach(t => t.classList.remove('active'));
         
-        <div class="grid-2">
-          <div style="background:var(--bg-light); padding:2rem; border-radius:12px; border-left: 4px solid var(--secondary);">
-            <h4 style="margin-bottom:1rem;">Fee Structure (Approx per year)</h4>
-            <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem;">
-              <li><strong>Rent:</strong> ₹15,000</li>
-              <li><strong>Electricity:</strong> ₹2,000</li>
-              <li><strong>Deposit:</strong> ₹5,000 (Refundable)</li>
-              <li style="border-top:1px solid #ddd; margin-top:0.5rem; padding-top:0.5rem;"><strong>Total:</strong> ₹22,000</li>
-            </ul>
-          </div>
-          <div style="background:var(--bg-light); padding:2rem; border-radius:12px; border-left: 4px solid var(--primary);">
-            <h4 style="margin-bottom:1rem;">Key Features</h4>
-            <ul style="padding-left:1.5rem; display:flex; flex-direction:column; gap:0.5rem;">
-              <li>24/7 Wi-Fi Connectivity (1GBps backbone)</li>
-              <li>Solar Water Heaters</li>
-              <li>Reading Rooms & Gymkhana</li>
-              <li>Strict Anti-ragging committee</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    `,
-    'tilak': `
-      <div style="max-width:800px; margin:0 auto;">
-        <h2 style="font-size: 2.5rem; color:var(--primary); margin-bottom:1rem;">Tilak Hall</h2>
-        <p style="font-size:1.1rem; color:var(--text-muted);">The historic auditorium where inductions, alumni meets, and technical symposiums are held. A symbol of WCE's grand legacy.</p>
-      </div>
-    `
-  };
-
-  cards.forEach(card => {
-    card.addEventListener('click', () => {
-      const id = card.getAttribute('data-id');
-      modalContent.innerHTML = locationData[id] || `
-        <div style="text-align:center; padding: 4rem;">
-          <h2>${card.querySelector('h3').innerText}</h2>
-          <p>Detailed information for this location is being updated.</p>
-        </div>
-      `;
-      modal.style.display = 'block';
-      setTimeout(() => modal.style.opacity = '1', 50);
-    });
-  });
-
-  closeModal.addEventListener('click', () => {
-    modal.style.opacity = '0';
-    setTimeout(() => modal.style.display = 'none', 300);
-  });
-
+        document.getElementById('tab-' + tabId).classList.add('active');
+        event.target.classList.add('active');
+    };
 };
 
 export default CampusView;

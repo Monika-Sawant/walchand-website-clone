@@ -2,20 +2,33 @@
 import HomeView from './views/home.js';
 import AlumniView from './views/alumni.js';
 import ClubsView from './views/clubs.js';
-import CampusView from './views/campus.js';
 import CodersView from './views/coders.js';
 import LostFoundView from './views/lostfound.js';
 import HistoryView from './views/history.js';
+import AcademicsView from './views/academics.js';
+import AdmissionsView from './views/admissions.js';
+import OfficialsView from './views/officials.js';
+import SportsView from './views/sports.js';
+import CareersView from './views/careers.js';
+
+import AdministrationView from './views/administration.js';
+import CampusView from './views/campus.js';
 
 // Map paths to functions that return HTML strings
 const routes = {
   '/': HomeView,
   '/alumni': AlumniView,
   '/clubs': ClubsView,
-  '/campus': CampusView,
   '/coders': CodersView,
   '/lostfound': LostFoundView,
   '/history': HistoryView,
+  '/academics': AcademicsView,
+  '/admissions': AdmissionsView,
+  '/officials': OfficialsView,
+  '/sports': SportsView,
+  '/careers': CareersView,
+  '/administration': AdministrationView,
+  '/campus': CampusView,
 };
 
 // Simple Fallback View
@@ -37,12 +50,13 @@ export async function navigateTo(path) {
   // Update browser history
   window.history.pushState({}, path, window.location.origin + path);
 
-  // Wait small delay to simulate smooth transition and show idol
-  await new Promise(resolve => setTimeout(resolve, 800));
+  // Minimal delay for smooth view swap
+  await new Promise(resolve => setTimeout(resolve, 150));
 
   // Change view
+  const lang = localStorage.getItem('selectedLanguage') || 'en';
   const View = routes[path] || NotFoundView;
-  root.innerHTML = View();
+  root.innerHTML = View(lang);
 
   // Update Sidebar active state
   document.querySelectorAll('.nav-item').forEach(el => {

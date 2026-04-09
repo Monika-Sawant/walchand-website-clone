@@ -1,22 +1,24 @@
 /* Color Palette & Global Reset */
 :root {
-  --primary: #020381;
-  /* Walchand Blue */
-  --secondary: #fcb900;
-  /* Walchand Gold */
-  --bg-light: #f8f9fa;
+  --primary: #0a0b5b; /* Deeper Walchand Blue */
+  --primary-light: #1e208a;
+  --secondary: #ffb800; /* Vibrant Walchand Gold */
+  --secondary-dark: #cc9300;
+  --accent: #00b894; /* Emerald for status/pollution */
+  --bg-light: #f4f7ff;
   --bg-white: #ffffff;
-  --text-dark: #2d3748;
-  --text-muted: #718096;
-  --nav-bg: #1a202c;
+  --text-dark: #1a202c;
+  --text-muted: #4a5568;
+  --nav-bg: #050624;
   --border-muted: #e2e8f0;
+  --glass: rgba(255, 255, 255, 0.7);
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 body {

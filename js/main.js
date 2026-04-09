@@ -1,29 +1,27 @@
 import { navigateTo } from './router.js';
+import translations from './translations.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Initial load transition override
+  // Quick initial fade-out
   setTimeout(() => {
     document.getElementById('loading-screen').classList.remove('active');
-  }, 1000);
+  }, 200);
 
   // Router override for back/forward browser buttons
   window.addEventListener('popstate', () => {
     navigateTo(window.location.pathname);
   });
 
-  // Attach navigation events to sidebar items and logo
-  document.querySelectorAll('.nav-item, .brand-section').forEach(el => {
-    el.addEventListener('click', (e) => {
-      // Don't trigger if it's already active to save loading time
-      if (el.classList.contains('active')) return;
-
-      const path = el.getAttribute('data-path') || '/';
+  // Attach navigation events (Event Delegation)
+  document.body.addEventListener('click', (e) => {
+    const navItem = e.target.closest('.nav-item, .brand-section, .nav-item-link');
+    if (navItem) {
+      if (navItem.classList.contains('active')) return;
+      const path = navItem.getAttribute('data-path') || '/';
       navigateTo(path);
-
-      // Close sidebar if on mobile or after click
       closeSidebar();
-    });
+    }
   });
 
   // --- UI CONTROLS ---
@@ -46,55 +44,76 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('close-sidebar').addEventListener('click', closeSidebar);
   overlay.addEventListener('click', closeSidebar);
 
+  // Language Toggle Logic
+  const langToggle = document.getElementById('language-toggle');
+  
+  function updateLanguage(lang) {
+    const t = translations[lang];
+    if (!t) return;
 
-  // Chatbot Logic
+    // Update all elements with data-i18n attribute
+    document.querySelectorAll('[data-path]').forEach(el => {
+       const path = el.getAttribute('data-path').replace('/', '') || 'home';
+       if (t[path]) {
+          // If it's a sidebar item, preserve the emoji
+          const emoji = el.innerText.split(' ')[0];
+          if (emoji.length <= 2 && isEmoji(emoji)) {
+             el.innerText = `${emoji} ${t[path]}`;
+          } else {
+             el.innerText = t[path];
+          }
+       }
+    });
+
+    // Update specific UI components
+    document.querySelectorAll('.nav-item-link').forEach(el => {
+       const path = el.getAttribute('data-path').replace('/', '');
+       if (t[path]) el.innerText = t[path];
+    });
+
+    document.querySelector('footer h4:nth-child(1)').innerText = t.quick_links;
+    // ... more specific updates can be added here
+  }
+
+  function isEmoji(str) {
+    return /[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(str) || /\uD83C[\uDF00-\uDFFF]|\uD83D[\uDC00-\uDE4F]/.test(str);
+  }
+
+  langToggle.addEventListener('change', (e) => {
+    const lang = e.target.value;
+    localStorage.setItem('selectedLanguage', lang);
+    updateLanguage(lang);
+    // Refresh current view with new language
+    navigateTo(window.location.pathname);
+  });
+
+  // Set initial language from storage
+  const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+  langToggle.value = savedLang;
+  updateLanguage(savedLang);
+
+  // Clock Update for Footer
+  function updateClock() {
+    const clockEl = document.getElementById('current-time');
+    if (clockEl) {
+      const now = new Date();
+      const options = { weekday: 'long', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true, day: 'numeric', month: 'long', year: 'numeric' };
+      clockEl.innerText = now.toLocaleString('en-US', options);
+    }
+  }
+  setInterval(updateClock, 1000);
+
+  // Search Mock
+  document.querySelector('.fa-magnifying-glass').addEventListener('click', () => {
+     const query = prompt("Search WCE Portal:");
+     if(query) alert("Searching for: " + query + " across WCE database...");
+  });
+
   const chatToggle = document.getElementById('chat-toggle');
   const chatWindow = document.getElementById('chat-window');
-  const closeChat = document.getElementById('close-chat');
-  const chatSendBtn = document.getElementById('chat-send');
-  const chatInput = document.getElementById('chat-input-msg');
-  const chatMessages = document.getElementById('chat-messages');
-
-  function addMessage(msg, sender) {
-    const bubble = document.createElement('div');
-    bubble.className = `chat-bubble ${sender}`;
-    bubble.innerText = msg;
-    chatMessages.appendChild(bubble);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
 
   chatToggle.addEventListener('click', () => {
     chatWindow.classList.toggle('open');
-  });
-
-  closeChat.addEventListener('click', () => {
-    chatWindow.classList.remove('open');
-  });
-
-  const responses = [
-    "Walchand College of Engineering provides a 95% placement rate!",
-    "You can find the lost and found section in the sidebar menu.",
-    "Our campus features a beautiful Ganpati mandir and an IT Hut.",
-    "Are you looking for admissions? Visit the online services tab."
-  ];
-
-  function handleSend() {
-    const val = chatInput.value.trim();
-    if (val) {
-      addMessage(val, 'user');
-      chatInput.value = '';
-
-      // Simulate bot typing
-      setTimeout(() => {
-        const randomReply = responses[Math.floor(Math.random() * responses.length)];
-        addMessage(randomReply, 'bot');
-      }, 600);
-    }
-  }
-
-  chatSendBtn.addEventListener('click', handleSend);
-  chatInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') handleSend();
   });
 
   // Initial Route Check

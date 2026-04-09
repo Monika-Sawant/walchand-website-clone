@@ -8,17 +8,28 @@
   <meta name="description"
     content="Official website of Walchand College of Engineering, Sangli. Established in 1947, autonomous, NAAC accredited.">
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/animations.css">
+  <!-- Chart.js for Career View -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <!-- Fancy Background Styles & Cursor Styles -->
   <style>
     body {
       background: #f4f7ff;
       cursor: none;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    #app-root {
+      flex: 1;
     }
 
     /* Custom Cursor */
@@ -102,17 +113,18 @@
     </div>
     <ul class="nav-links">
       <li class="nav-item active" data-path="/">🏠 Home</li>
+      <li class="nav-item" data-path="/administration">🏛️ Administration</li>
       <li class="nav-item" data-path="/academics">📚 Academics</li>
-      <li class="nav-item" data-path="/admissions">🎓 Admissions</li>
+      <li class="nav-item" data-path="/campus">🌲 Campus Heritage</li>
+      <li class="nav-item" data-path="/admissions">🎓 Admissions Predictor</li>
+      <li class="nav-item" data-path="/careers">📈 Placements & Career</li>
       <li class="nav-item" data-path="/clubs">🎸 Club Culture</li>
       <li class="nav-item" data-path="/history">📜 History (Legacy)</li>
       <li class="nav-item" data-path="/alumni">👔 Alumni</li>
-      <li class="nav-item" data-path="/campus">📍 Campus Map</li>
-      <li class="nav-item" data-path="/social">🏅 Sports & Social</li>
+      <li class="nav-item" data-path="/sports">🏅 Sports & Social</li>
       <li class="nav-item" data-path="/coders">💻 Coders Leaderboard</li>
       <li class="nav-item" data-path="/lostfound">🔍 Lost & Found</li>
-      <li class="nav-item" data-path="/officials">🏛️ Officials (NBA/NAAC)</li>
-      <li class="nav-item" data-path="/services">🌐 Online Services</li>
+      <li class="nav-item" data-path="/officials">🏢 Officials (R&D/Cells)</li>
     </ul>
   </nav>
 
@@ -125,17 +137,167 @@
       </svg>
     </button>
     <div class="brand-section" id="nav-brand" data-path="/">
-      <img src="https://walchandsangli.ac.in/wp-content/uploads/2021/03/wce-logo.png" alt="WCE Logo"
-        onerror="this.src='img/wce-logo.png'">
-      <div>
-        <h1>Walchand College of Engineering</h1>
-        <p>Sangli | Established 1947</p>
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <img src="https://walchandsangli.ac.in/wp-content/uploads/fevicon.png" alt="WCE Logo"
+          onerror="this.src='img/wce-logo.png'" style="height:45px; margin-bottom:2px;">
       </div>
+      <div style="margin-left: 10px;">
+        <h1 style="font-size: 1.25rem;">Walchand College of Engineering</h1>
+        <p style="font-size: 0.8rem;">Sangli | Autonomous Institute | Estd. 1947</p>
+      </div>
+    </div>
+    <div style="flex:1;"></div>
+
+    <!-- Top Action Links -->
+    <div style="display:flex; align-items:center; gap:20px; margin-right:2rem; flex-wrap:wrap;">
+      <!-- UX Icons -->
+      <div
+        style="display:flex; gap:15px; color:var(--text-dark); font-size:1.1rem; border-right:1px solid #ddd; padding-right:15px;">
+        <i class="fa-solid fa-magnifying-glass hover-lift" title="Search" style="cursor:pointer;"></i>
+        <i class="fa-solid fa-calendar-days hover-lift" title="Events" style="cursor:pointer;"></i>
+        <i class="fa-solid fa-bell hover-lift" title="Notifications" style="cursor:pointer;"></i>
+        <i class="fa-solid fa-location-dot hover-lift" title="Campus Map" style="cursor:pointer;"></i>
+      </div>
+
+      <!-- Language Toggle -->
+      <div style="display:flex; align-items:center; gap:8px;">
+        <i class="fa-solid fa-globe" style="color:var(--primary);"></i>
+        <select id="language-toggle"
+          style="padding: 5px 12px; border-radius:15px; border:1px solid #ccc; background:#fff; cursor:pointer;"
+          class="hover-lift">
+          <option value="en">English (EN)</option>
+          <option value="mr">मराठी (MR)</option>
+          <option value="hi">हिन्दी (HI)</option>
+        </select>
+      </div>
+
+      <!-- Virtual Tour -->
+      <a href="https://walchandsangli.ac.in/360vr/WCE03.html" target="_blank"
+        style="background:#fff; color:var(--primary); padding:8px 14px; border-radius:20px; font-weight:bold; text-decoration:none; display:flex; align-items:center; gap:6px; border:1px solid var(--border-muted); box-shadow:0 2px 5px rgba(0,0,0,0.05);"
+        class="hover-lift">
+        <i class="fa-solid fa-vr-cardboard"></i> 🎥 Virtual Tour
+      </a>
+
+      <!-- Online Services -->
+      <a href="https://walchandsangli.ac.in/online-platforms/" target="_blank"
+        style="background:var(--secondary); color:var(--primary); padding:8px 18px; border-radius:20px; font-weight:bold; text-decoration:none; display:flex; align-items:center; gap:6px; box-shadow:0 4px 12px rgba(252, 185, 0, 0.3);"
+        class="hover-lift">
+        <i class="fa-solid fa-server"></i> 🌐 Online Platforms
+      </a>
     </div>
   </header>
 
   <!-- Main Application Root -->
   <main id="app-root"></main>
+
+  <!-- Comprehensive University Footer -->
+  <footer
+    style="background:#000033; color:white; padding:4rem 0 1rem 0; margin-top:auto; font-family:'Outfit', sans-serif;">
+    <div class="container">
+      <div class="grid-4" style="gap:3rem; margin-bottom:3rem;">
+        <!-- Column 1: Brand & Contact -->
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:1.5rem;">
+            <img src="https://walchandsangli.ac.in/wp-content/uploads/fevicon.png"
+              style="height:50px; filter: brightness(0) invert(1);">
+            <div>
+              <h3 style="color:white; font-size:1.2rem; margin-bottom:0;">Walchand College</h3>
+              <p style="color:#ccc; font-size:0.8rem; margin:0;">Estd. 1947 | Sangli</p>
+            </div>
+          </div>
+          <p style="font-size:0.9rem; color:#aaa; line-height:1.6; margin-bottom:1.5rem;">
+            A premier autonomous institute imparting quality engineering education for over 75 years.
+            NAAC A+ Accredited.
+          </p>
+          <div style="font-size:0.9rem; color:#ccc;">
+            <p><i class="fa-solid fa-phone" style="margin-right:10px; color:var(--secondary);"></i> +91 233 2300383</p>
+            <p><i class="fa-solid fa-envelope" style="margin-right:10px; color:var(--secondary);"></i>
+              info@walchandsangli.ac.in</p>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4
+            style="color:var(--secondary); margin-bottom:1.5rem; text-transform:uppercase; letter-spacing:1px; font-size:1rem;">
+            Quick Links</h4>
+          <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:10px; font-size:0.95rem;">
+            <li><a href="#" class="nav-item-link" data-path="/academics">Academic Programs</a></li>
+            <li><a href="#" class="nav-item-link" data-path="/admissions">Admissions 2026</a></li>
+            <li><a href="#" class="nav-item-link" data-path="/careers">Placements</a></li>
+            <li><a href="#" class="nav-item-link" data-path="/history">Legacy & History</a></li>
+            <li><a href="https://walchandsangli.ac.in/rti/" target="_blank">RTI Disclosure</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Campus & Life -->
+        <div>
+          <h4
+            style="color:var(--secondary); margin-bottom:1.5rem; text-transform:uppercase; letter-spacing:1px; font-size:1rem;">
+            Campus Life</h4>
+          <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:10px; font-size:0.95rem;">
+            <li><a href="#" class="nav-item-link" data-path="/campus">Infrastructure</a></li>
+            <li><a href="#" class="nav-item-link" data-path="/clubs">Student Clubs</a></li>
+            <li><a href="#" class="nav-item-link" data-path="/sports">Sports & Gymkhana</a></li>
+            <li><a href="https://walchandsangli.ac.in/360vr/WCE03.html" target="_blank">Virtual Tour</a></li>
+            <li><a href="#" class="nav-item-link" data-path="/lostfound">Lost & Found</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Weather & Environment (Requested) -->
+        <div
+          style="background:rgba(255,255,255,0.05); padding:1.5rem; border-radius:15px; border:1px solid rgba(255,255,255,0.1);">
+          <h4
+            style="color:var(--secondary); margin-bottom:1rem; text-transform:uppercase; letter-spacing:1px; font-size:1rem;">
+            Campus Environment</h4>
+          <div id="weather-widget" style="font-size:0.9rem; color:#eee;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <span id="current-time" style="font-weight:bold; color:var(--secondary);">Wednesday 1:44 am, 8th April,
+                2026</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px;">
+              <i class="fa-solid fa-cloud-sun" style="font-size:2rem; color:var(--secondary);"></i>
+              <div>
+                <span style="font-size:1.5rem; font-weight:bold;">28°C</span>
+                <p style="margin:0; font-size:0.8rem; color:#aaa;">Sangli, Maharashtra</p>
+              </div>
+            </div>
+            <div
+              style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; font-size:0.85rem; border-top:1px solid rgba(255,255,255,0.1); padding-top:10px;">
+              <span><i class="fa-solid fa-droplet"></i> Humidity: 42%</span>
+              <span><i class="fa-solid fa-wind"></i> Wind: 12 km/h</span>
+              <div
+                style="grid-column: span 2; margin-top:5px; padding:8px; background:rgba(0,184,148,0.1); border-radius:8px; border-left:4px solid #00b894;">
+                <p style="margin:0;"><i class="fa-solid fa-leaf"></i> PM2.5: <b>18 (Excellent)</b></p>
+              </div>
+            </div>
+            <p style="font-size:0.7rem; color:#666; margin-top:10px; text-align:right;">Source: CER | Live Monitoring
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social & Copyright -->
+      <div
+        style="border-top:1px solid rgba(255,255,255,0.1); padding-top:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+        <div style="display:flex; gap:1.5rem; font-size:1.4rem;">
+          <a href="https://www.facebook.com/Walchandsangli/" target="_blank" style="color:white; transition:0.3s;"
+            class="hover-lift"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://twitter.com/wce_sangli" target="_blank" style="color:white; transition:0.3s;"
+            class="hover-lift"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.linkedin.com/school/walchand-college-of-engineering-sangli/" target="_blank"
+            style="color:white; transition:0.3s;" class="hover-lift"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" style="color:white; transition:0.3s;" class="hover-lift"><i
+              class="fa-brands fa-instagram"></i></a>
+          <a href="#" style="color:white; transition:0.3s;" class="hover-lift"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+        <p style="color:#666; font-size:0.85rem;">
+          &copy; 2026 Walchand College of Engineering, Sangli. All Rights Reserved.
+          <span style="margin-left:10px; color:#444;">Developed for Showcase Purpose</span>
+        </p>
+      </div>
+    </div>
+  </footer>
 
   <!-- Chatbot -->
   <div id="chatbot-container">
@@ -158,7 +320,6 @@
   </div>
 
   <script src="js/bundle.js"></script>
-  <script src="js/script.js"></script>
 
   <script>
     // Custom Cursor Logic
