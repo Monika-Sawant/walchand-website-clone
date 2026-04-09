@@ -1,7 +1,6 @@
 const fs = require('fs');
 
 const files = [
-  'js/translations.js',
   'views/home.js',
   'views/alumni.js',
   'views/clubs.js',
@@ -17,44 +16,28 @@ const files = [
   'views/campus.js',
   'views/services.js',
   'js/router.js',
+  'js/translations.js',
   'js/main.js'
 ];
 
 let bundleContent = '';
 
-files.forEach(file => {
-  if (fs.existsSync(file)) {
-    let content = fs.readFileSync(file, 'utf8');
-    
-    // 1. Remove module keywords completely
-    let processed = content
-      .replace(/import\s+[\s\S]*?from\s+['"].*?['"];?/g, '') // remove imports
-      .replace(/export\s+default\s+\w+;?/g, '') // remove export default
-      .replace(/export\s+/g, ''); // remove inline exports
-
-    // 2. Transform const/let to var for global hoisting
-    // We only want to target top-level declarations to avoid over-matching
-    let lines = processed.split(/\r?\n/);
-    let finalLines = lines.map(line => {
-      // Very simple regex for top-level const/let conversion
-      if (line.trim().startsWith('const ')) {
-        return line.replace('const ', 'var ');
-      }
-      if (line.trim().startsWith('let ')) {
-        return line.replace('let ', 'var ');
-      }
-      return line;
-    });
-
-    bundleContent += `\n\n// ==========================================\n`;
-    bundleContent += `// FILE: ${file}\n`;
-    bundleContent += `// ==========================================\n\n`;
-    bundleContent += finalLines.join('\n');
-    bundleContent += `\n; // Global Scoping Guard\n`;
+for (const file of files) {
+  if(fs.existsSync(file)) {
+      let content = fs.readFileSync(file, 'utf8');
+      let lines = content.split('\n');
+      lines = lines.map(line => {
+          if (line.trim().startsWith('export default')) return '';
+          if (line.trim().startsWith('import ')) return '';
+          if (line.trim().startsWith('export ')) return line.replace('export ', '');
+          return line;
+      });
+      bundleContent += '// --- ' + file + ' ---\n';
+      bundleContent += lines.join('\n') + '\n\n';
   } else {
-    console.warn(`MISSING FILE: ${file}`);
+      console.log('Skipping ' + file);
   }
-});
+}
 
 fs.writeFileSync('js/bundle.js', bundleContent);
-console.log('Bundled successfully with Global Hoisting (ES5) to js/bundle.js');
+console.log('Bundled successfully to js/bundle.js');
