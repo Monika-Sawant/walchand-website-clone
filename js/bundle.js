@@ -1,155 +1,100 @@
-
-
-// ==========================================
-// FILE: js/translations.js
-// ==========================================
-
-var translations = {
-  en: {
-    home: "Home",
-    academics: "Academics",
-    admissions: "Admissions Predictor",
-    careers: "Placements & Career",
-    clubs: "Club Culture",
-    history: "History (Legacy)",
-    alumni: "Alumni",
-    sports: "Sports & Social",
-    coders: "Coders Leaderboard",
-    lostfound: "Lost & Found",
-    officials: "Officials (R&D/Cells)",
-    administration: "Administration",
-    campus: "Campus Heritage",
-    connect_title: "Connect With Walchand College",
-    quick_links: "Quick Links",
-    campus_life: "Campus Life",
-    campus_env: "Campus Environment",
-    search: "Search",
-    events: "Events",
-    notifications: "Notifications",
-    map: "Campus Map",
-    virtual_tour: "Virtual Tour",
-    online_services: "Online Platforms",
-    hero_title: "Engineering The Future of India.",
-    hero_subtitle: "Autonomous Institute. Unparalleled Pedagogy. Empowering the brightest minds with the absolute best campus opportunities.",
-    predict_btn: "🎯 Predict Your Branch",
-    placements_btn: "📈 Placements Grid",
-    highlights_title: "Institutional Highlights",
-    placement_rate: "Overall Placement",
-    highest_pkg: "Highest Package",
-    avg_pkg: "Average Package",
-    active_mous: "Active MoUs"
-  },
-  mr: {
-    home: "मुख्य पान",
-    academics: "शैक्षणिक विभाग",
-    admissions: "प्रवेश अंदाज",
-    careers: "प्लेसमेंट आणि करिअर",
-    clubs: "क्लब संस्कृती",
-    history: "इतिहास (वारसा)",
-    alumni: "माजी विद्यार्थी",
-    sports: "क्रीडा आणि सामाजिक",
-    coders: "कोडर्स लीडरबोर्ड",
-    lostfound: "हरवलेले आणि सापडलेले",
-    officials: "अधिकारी (R&D/सेल्स)",
-    administration: "प्रशासन",
-    campus: "कॅम्पस वारसा",
-    connect_title: "वालचंद कॉलेजशी कनेक्ट व्हा",
-    quick_links: "द्रुत दुवे",
-    campus_life: "कॅम्पस जीवन",
-    campus_env: "कॅम्पस वातावरण",
-    search: "शोधा",
-    events: "कार्यक्रम",
-    notifications: "सूचना",
-    map: "कॅम्पस नकाशा",
-    virtual_tour: "व्हर्च्युअल टूर",
-    online_services: "ऑनलाइन प्लॅटफॉर्म",
-    hero_title: "भारताचे भविष्य घडवणारे अभियांत्रिकी.",
-    hero_subtitle: "स्वायत्त संस्था. अतुलनीय शिक्षणशास्त्र. सर्वोत्तम कॅम्पस संधींसह तेजस्वी मनांना सक्षम करणे.",
-    predict_btn: "🎯 तुमची शाखा भाकीत करा",
-    placements_btn: "📈 प्लेसमेंट ग्रिड",
-    highlights_title: "संस्थात्मक ठळक वैशिष्ट्ये",
-    placement_rate: "एकूण प्लेसमेंट",
-    highest_pkg: "सर्वोच्च पॅकेज",
-    avg_pkg: "सरासरी पॅकेज",
-    active_mous: "सक्रिय सामंजस्य करार"
-  },
-  hi: {
-    home: "होम",
-    academics: "अकादमिक",
-    admissions: "प्रवेश भविष्यवक्ता",
-    careers: "प्लेसमेंट और करियर",
-    clubs: "क्लब संस्कृति",
-    history: "इतिहास (विरासत)",
-    alumni: "पूर्व छात्र",
-    sports: "खेल और सामाजिक",
-    coders: "कोडर्स लीडरबोर्ड",
-    lostfound: "खोया और पाया",
-    officials: "अधिकारी (आर एंड डी)",
-    administration: "प्रशासन",
-    campus: "कैंपस विरासत",
-    connect_title: "वालचंद कॉलेज से जुड़ें",
-    quick_links: "त्वरित लिंक",
-    campus_life: "कैंपस जीवन",
-    campus_env: "कैंपस पर्यावरण",
-    search: "खोजें",
-    events: "कार्यक्रम",
-    notifications: "सूचनाएं",
-    map: "कैंपस मानचित्र",
-    virtual_tour: "वर्चुअल टूर",
-    online_services: "ऑनलाइन प्लेटफॉर्म",
-    hero_title: "भारत के भविष्य का इंजीनियरिंग।",
-    hero_subtitle: "स्वायत्त संस्थान। अद्वितीय शिक्षाशास्त्र। सर्वोत्तम परिसर के अवसरों के साथ उज्ज्वल दिमागों को सशक्त बनाना।",
-    predict_btn: "🎯 अपनी शाखा का अनुमान लगाएं",
-    placements_btn: "📈 प्लेसमेंट ग्रिड",
-    highlights_title: "संस्थात्मक मुख्य बातें",
-    placement_rate: "कुल प्लेसमेंट",
-    highest_pkg: "उच्चतम पैकेज",
-    avg_pkg: "औसत पैकेज",
-    active_mous: "सक्रिय समझौता ज्ञापन"
-  }
-};
-
-
-
-; // Global Scoping Guard
-
-
-// ==========================================
-// FILE: views/home.js
-// ==========================================
-
-var HomeView = (lang = 'en') => {
-  var t = translations[lang] || translations.en;
+// --- views/home.js ---
+const HomeView = (lang = 'en') => {
+  const t = translations[lang] || translations.en;
   
   return `
-  <!-- PAGE 1: Cinematic Hero Section -->
-  <section id="hero-page" style="position:relative; height:calc(100vh - 80px); display:flex; align-items:center; justify-content:center; overflow:hidden; background: #000;">
-    <video autoplay muted loop playsinline style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; opacity:0.6; filter: brightness(0.5) contrast(1.1);">
-        <source src="https://walchandsangli.ac.in/wp-content/uploads/2024/02/Campus-Video.mp4" type="video/mp4">
-    </video>
-    <div class="container" style="position:relative; z-index:2; text-align:center; color:white;">
+  <!-- SECTION 1: Original Data-Dense Hero (Restored) -->
+  <div style="background: linear-gradient(135deg, var(--bg-light) 0%, white 100%); padding: 4rem 0; border-bottom: 1px solid var(--border-muted);">
+    <div class="container grid-2" style="align-items:center; gap: 3rem;">
+       
        <div class="fade-in">
-          <div style="display:inline-block; padding:8px 18px; background:rgba(252,185,0,0.25); border:1px solid var(--secondary); color:var(--secondary); font-weight:800; border-radius:30px; font-size:0.9rem; margin-bottom:1.5rem; letter-spacing:2px; text-transform:uppercase; backdrop-filter:blur(5px);">
-             Autonomous Legacy Since 1947
-          </div>
-          <h1 style="font-size: 5rem; font-weight:900; line-height:0.95; margin-bottom:1.5rem; text-shadow:0 15px 40px rgba(0,0,0,0.5); letter-spacing:-3px;">
-            ${t.hero_title}
-          </h1>
-          <p style="font-size: 1.5rem; max-width:800px; margin:0 auto 2.5rem auto; font-weight:400; opacity:0.9; line-height:1.6;">
-            ${t.hero_subtitle}
-          </p>
-          <div style="display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap;">
-            <button class="btn-primary" style="padding:1.2rem 3rem; font-size:1.2rem; border-radius:40px; background:var(--secondary); color:var(--primary); font-weight:900; box-shadow:0 15px 35px rgba(252,185,0,0.3);" onclick="document.querySelector('.nav-item[data-path=\\'/admissions\\']').click()">Admissions 2026</button>
-            <button class="btn-secondary" style="padding:1.2rem 3rem; font-size:1.2rem; border-radius:40px; background:rgba(255,255,255,0.1); border:2px solid #fff; color:#fff; font-weight:bold; backdrop-filter:blur(10px);" onclick="window.scrollTo({top: window.innerHeight, behavior: 'smooth'})">Understand Our Edge &darr;</button>
+         <div style="display:inline-block; padding: 5px 12px; background: rgba(2, 3, 129, 0.1); color: var(--primary); font-weight:800; border-radius:20px; font-size:0.85rem; margin-bottom:1rem; letter-spacing:1px; text-transform:uppercase;">
+           A Legacy Since 1947
+         </div>
+         <h1 style="font-size: 3.5rem; font-weight:800; color:var(--primary); line-height:1.1; margin-bottom: 1.5rem;">
+           ${t.hero_title}
+         </h1>
+         <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem;">
+           ${t.hero_subtitle}
+         </p>
+         <div style="display:flex; gap: 1rem; flex-wrap:wrap;">
+           <button class="btn-primary hover-lift" style="font-size:1.1rem; padding: 1rem 2rem; border-radius:30px;" onclick="document.querySelector('.nav-item[data-path=\\'/admissions\\']').click()">${t.predict_btn}</button>
+           <button class="btn-secondary hover-lift" style="font-size:1.1rem; padding: 1rem 2rem; border-radius:30px; border:2px solid var(--primary); color:var(--primary); background:transparent;" onclick="document.querySelector('.nav-item[data-path=\\'/careers\\']').click()">${t.placements_btn}</button>
+         </div>
+       </div>
+
+       <!-- Immediate Value Matrix -->
+       <div class="fade-in" style="animation-delay:0.3s;">
+          <div style="background:white; border-radius:20px; padding:2rem; box-shadow:0 20px 40px rgba(0,0,0,0.08); border:1px solid rgba(0,0,0,0.05); position:relative;">
+             <div style="position:absolute; top:-15px; right:-15px; background:var(--secondary); width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:bold; box-shadow:0 5px 15px rgba(252, 185, 0, 0.4);">
+                A+
+             </div>
+             <h3 style="color:var(--text-dark); margin-bottom:1.5rem; font-size:1.5rem; border-bottom:2px solid var(--bg-light); padding-bottom:10px;">${t.highlights_title}</h3>
+             <div class="grid-2" style="gap:1.5rem;">
+                <div>
+                   <div style="font-size:2.5rem; font-weight:800; color:var(--primary); line-height:1;"><span class="stat-counter" data-count-target="95">0</span><span style="font-size:1.5rem;">%</span></div>
+                   <div style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">${t.placement_rate}</div>
+                </div>
+                <div>
+                   <div style="font-size:2.5rem; font-weight:800; color:var(--primary); line-height:1;"><span class="stat-counter" data-count-target="52">0</span><span style="font-size:1.5rem;">LPA</span></div>
+                   <div style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">${t.highest_pkg}</div>
+                </div>
+                <div>
+                   <div style="font-size:2.5rem; font-weight:800; color:var(--primary); line-height:1;"><span class="stat-counter" data-count-target="12.5">0</span><span style="font-size:1.5rem;">LPA</span></div>
+                   <div style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">${t.avg_pkg}</div>
+                </div>
+                <div>
+                   <div style="font-size:2.5rem; font-weight:800; color:var(--primary); line-height:1;"><span class="stat-counter" data-count-target="50">0</span><span style="font-size:1.5rem;">+</span></div>
+                   <div style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">${t.active_mous}</div>
+                </div>
+             </div>
           </div>
        </div>
-    </div>
-    <div style="position:absolute; bottom:30px; left:50%; transform:translateX(-50%); color:white; font-size:2rem; animation: float 2s infinite;">
-       <i class="fa-solid fa-chevron-down"></i>
-    </div>
-  </section>
 
-  <!-- PAGE 2: The WCE Edge (Split Layout: Highlights & Updates) -->
+    </div>
+  </div>
+
+  <!-- SECTION 2: Original Sliding Logos (Restored) -->
+  <div class="logos-slider" style="background: white; border-bottom: 1px solid #eee; padding: 3rem 0; overflow:hidden;">
+    <div class="container text-center mb-3">
+      <h3 style="color:var(--text-muted); font-size: 1rem; text-transform: uppercase; letter-spacing:2px; margin-bottom:1rem;">Top 30+ Global Recruiters Network</h3>
+    </div>
+    <div class="logos-track fade-in" style="width: max-content; animation: slideLogos 40s linear infinite; display:flex; gap:80px; align-items:center;">
+      <!-- Original Set -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Tata_Consultancy_Services_Logo.svg" alt="TCS" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Larsen_%26_Toubro_logo.svg" alt="L&T" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Morgan_Stanley_Logo_1.svg" alt="Morgan Stanley" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="NVIDIA" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Siemens-logo.svg" alt="Siemens" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Accenture.svg" alt="Accenture" style="height:30px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" style="height:45px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Wipro_Primary_Logo_Color_RGB.svg" alt="Wipro" style="height:40px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Cognizant_logo_2022.svg" alt="Cognizant" style="height:30px;">
+      
+      <!-- Duplicate Set -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Tata_Consultancy_Services_Logo.svg" alt="TCS" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Larsen_%26_Toubro_logo.svg" alt="L&T" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Morgan_Stanley_Logo_1.svg" alt="Morgan Stanley" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="NVIDIA" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Siemens-logo.svg" alt="Siemens" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Accenture.svg" alt="Accenture" style="height:30px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" style="height:45px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Wipro_Primary_Logo_Color_RGB.svg" alt="Wipro" style="height:40px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Cognizant_logo_2022.svg" alt="Cognizant" style="height:30px;">
+    </div>
+  </div>
+
+  <!-- SECTION 3: The WCE Edge (Split Layout: Highlights & Updates) -->
   <section id="edge-page" style="background:#fff; padding:6rem 0; border-top:1px solid #eee;">
     <div class="container">
        <div class="grid-2" style="gap:5rem; align-items:start;">
@@ -223,42 +168,12 @@ var HomeView = (lang = 'en') => {
                    <h5 style="font-size:1.1rem; margin:10px 0; color:var(--primary);">Annual Tech-Fiesta 2026: Registration begins for national level hackathon.</h5>
                    <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">Prizes worth ₹5 Lakhs to be won across 10 categories.</p>
                 </div>
-                <!-- Update 4 -->
-                <div class="hover-lift" style="background:white; padding:1.5rem; border-radius:18px; box-shadow:0 10px 20px rgba(0,0,0,0.03); border:1px solid #eee;">
-                   <small style="color:var(--secondary); font-weight:800; text-transform:uppercase; letter-spacing:1px;">Infrastructure • Apr 02, 2026</small>
-                   <h5 style="font-size:1.1rem; margin:10px 0; color:var(--primary);">Waitlist for Hostels released. Please check the notice board for details.</h5>
-                   <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">Fee payment deadline for confirmed seats is Apr 15.</p>
-                </div>
              </div>
              
-             <button class="btn-primary" style="width:100%; margin-top:2rem; padding:1rem; border-radius:15px; background:var(--primary); color:#white; font-weight:bold;">View All Announcements &rarr;</button>
+             <button class="btn-primary" style="width:100%; margin-top:2rem; padding:1rem; border-radius:15px; background:var(--primary); color:white; font-weight:bold;">View All Announcements &rarr;</button>
           </div>
 
        </div>
-    </div>
-  </section>
-
-  <!-- RECRUITER SECTION: Fix Visibility & Professional Layout -->
-  <section style="background: white; border-top: 1px solid #eee; padding: 4rem 0;">
-    <div class="container text-center mb-4">
-      <h3 style="color:var(--primary); font-size:1.5rem; font-weight:800; margin-bottom:1rem;">Top Global Recruiters</h3>
-      <p style="color:var(--text-muted);">Trusted by 500+ global brands for excellence in engineering talent.</p>
-    </div>
-    <div class="logos-slider" style="background: white; overflow:hidden; position:relative;">
-      <div class="logos-track" style="display: flex; gap:80px; align-items:center; animation: slideLogos 40s linear infinite;">
-        <!-- SVGs/High-res Logos -->
-        ${['google','amazon','microsoft','nvidia','apple','goldmansachs','hsbc','ibm','meta','seagate','deloitte','accenture','tata','infosys','salesforce','bosch','siemens','cadence','pubmatic','snowflake'].map(brand => `
-          <div style="flex-shrink:0;">
-             <img src="https://cdn.simpleicons.org/${brand}/${brand === 'google' ? '4285F4' : (brand === 'amazon' ? 'FF9900' : '0A0B5B')}" alt="${brand}" style="height:45px; width:auto; filter: grayscale(0.2) opacity(0.85); transition: 0.3s; cursor: pointer; display:block;" onerror="this.src='https://placehold.co/120x45/0a0b5b/ffffff?text=${brand.toUpperCase()}'" onmouseover="this.style.filter='grayscale(0) opacity(1)'" onmouseout="this.style.filter='grayscale(0.2) opacity(0.85)'">
-          </div>
-        `).join('')}
-        <!-- Duplicate for loop -->
-        ${['google','amazon','microsoft','nvidia','apple','goldmansachs','hsbc','ibm','meta','seagate','deloitte','accenture','tata','infosys','salesforce','bosch','siemens','cadence','pubmatic','snowflake'].map(brand => `
-          <div style="flex-shrink:0;">
-             <img src="https://cdn.simpleicons.org/${brand}/0A0B5B" alt="${brand}" style="height:45px; width:auto; filter: grayscale(0.2) opacity(0.85);" onerror="this.src='https://placehold.co/120x45/0a0b5b/ffffff?text=${brand.toUpperCase()}'">
-          </div>
-        `).join('')}
-      </div>
     </div>
   </section>
   `;
@@ -266,14 +181,14 @@ var HomeView = (lang = 'en') => {
 
 HomeView.init = () => {
     // 1. Stats Counter Animation
-    var stats = document.querySelectorAll('.stat-counter');
-    var speed = 200;
+    const stats = document.querySelectorAll('.stat-counter');
+    const speed = 200;
 
     stats.forEach(counter => {
-        var updateCount = () => {
-            var target = +counter.getAttribute('data-count-target');
-            var count = +counter.innerText;
-            var inc = target / speed;
+        const updateCount = () => {
+            const target = +counter.getAttribute('data-count-target');
+            const count = +counter.innerText;
+            const inc = target / speed;
 
             if (count < target) {
                 counter.innerText = Math.ceil(count + inc);
@@ -286,10 +201,10 @@ HomeView.init = () => {
     });
 
     // 2. Announcement Board Auto Scroll
-    var announcementBoard = document.querySelector('.fade-in[style*="overflow-y:auto"]');
+    const announcementBoard = document.querySelector('.fade-in[style*="overflow-y:auto"]');
     if (announcementBoard) {
         setInterval(() => {
-            var first = announcementBoard.firstElementChild;
+            const first = announcementBoard.firstElementChild;
             if (first) {
                 announcementBoard.appendChild(first);
             }
@@ -299,14 +214,9 @@ HomeView.init = () => {
 
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/alumni.js
-// ==========================================
-
-var alumniData = [
+// --- views/alumni.js ---
+const alumniData = [
   { 
       name: "Leena Nair", batch: "1991", role: "Global CEO - Chanel", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200", 
       desc: "A global business leader, Leena Nair is a distinguished alumnus of Walchand College of Engineering. She is the chief executive officer (CEO) of Chanel. Nair previously was the CHRO of Unilever and member of the Unilever leadership executive. Under her leadership, Unilever was named the number one FMCG graduate employer of choice in 54 countries. She is a globally recognized advocate for human-centered workplaces."
@@ -345,9 +255,9 @@ var alumniData = [
   }
 ];
 
-var notableList = "P. A. Kulkarni (1958), Sudhir Rashingkar (1963), Ramkumar Rathi (1964), Prabha Kulkarni (1967), Avinash Barve (1969), J. L. Deshmukh (1971), Alhad Apte (1971), Bipin Kamolkar (1972), Sadanand Joshi (1972), Ajit Shah (1972), Nachiket Dhavale (1972), Prakash Pokale (1972), Vivek Gupte (1973), Ravindra Deodhar (1974), Vinaya Gore (1974), Deepak Apte (1974), Col Morde (1974), Pradeep Marathe (1978), Deepakbaba Shinde (1979), Hemant Gadgil (1982), Mahadev Jankar (1982), Shrinivas Patil (1983), Shankar Deshpande (1983), Hemant Watve (1984), A. K. Raidurga (1984), Shailesh Phatak (1984), Vinay Kulkarni (1985), Arvind Deshpande (1985), Rajendra Mohite (1985), Vinay Deshpande (1985), Deepak Shikarpur (1985), Riten Choudhari (1986), Prashant Kamat (1987), Prashant Bokare (1987), Sadashiv Salunkhe (1989), Sanjay Karkhanis (1989), Gajanan Khot (1990), Sanjeev Fadnavis (1990), Vikas Bapat (1990), Bhaskar Sawant (1990), Sandeep Bhalerao (1990), Dinesh Jagdale (1991), Leena Nair (1991), Mahesh Jadhav (1991), Vishwas Sapkal (1992), Vidya Kulkarni (1992), Swaraj Kulkarni (1992), Vaibhav Agashe (1994), Abhijeet Pawar (1994), Paresh Bhagwat (1994), Niranjan Vyangankar (1994), Abhimanyu Prabhavalkar (1994), Uday Birajdar (1995), Suhas Khot (1995), Amol Homkar (1999), Subhash Nage (2001), Aparna Jadhav (2001), Prasad Khandekar (2004), Abhaysingh Mohite (2010), Niketan Kadam (2013), Ajinkya Katkar (2014), Swagat Patil (2014) Prathamesh Rajshirke (2017), Navjivanraje Pawar (2018), Subhash Awale, Vijay Bapat, Sushma Kulkarni, Sanjay Karmarkar, H. Y. Kolwale, Vivek Naik, Sanjay Kulkarni, Vinay Kulkarni, Shivaji Upase, Eknath Patil.. & Many More";
+const notableList = "P. A. Kulkarni (1958), Sudhir Rashingkar (1963), Ramkumar Rathi (1964), Prabha Kulkarni (1967), Avinash Barve (1969), J. L. Deshmukh (1971), Alhad Apte (1971), Bipin Kamolkar (1972), Sadanand Joshi (1972), Ajit Shah (1972), Nachiket Dhavale (1972), Prakash Pokale (1972), Vivek Gupte (1973), Ravindra Deodhar (1974), Vinaya Gore (1974), Deepak Apte (1974), Col Morde (1974), Pradeep Marathe (1978), Deepakbaba Shinde (1979), Hemant Gadgil (1982), Mahadev Jankar (1982), Shrinivas Patil (1983), Shankar Deshpande (1983), Hemant Watve (1984), A. K. Raidurga (1984), Shailesh Phatak (1984), Vinay Kulkarni (1985), Arvind Deshpande (1985), Rajendra Mohite (1985), Vinay Deshpande (1985), Deepak Shikarpur (1985), Riten Choudhari (1986), Prashant Kamat (1987), Prashant Bokare (1987), Sadashiv Salunkhe (1989), Sanjay Karkhanis (1989), Gajanan Khot (1990), Sanjeev Fadnavis (1990), Vikas Bapat (1990), Bhaskar Sawant (1990), Sandeep Bhalerao (1990), Dinesh Jagdale (1991), Leena Nair (1991), Mahesh Jadhav (1991), Vishwas Sapkal (1992), Vidya Kulkarni (1992), Swaraj Kulkarni (1992), Vaibhav Agashe (1994), Abhijeet Pawar (1994), Paresh Bhagwat (1994), Niranjan Vyangankar (1994), Abhimanyu Prabhavalkar (1994), Uday Birajdar (1995), Suhas Khot (1995), Amol Homkar (1999), Subhash Nage (2001), Aparna Jadhav (2001), Prasad Khandekar (2004), Abhaysingh Mohite (2010), Niketan Kadam (2013), Ajinkya Katkar (2014), Swagat Patil (2014) Prathamesh Rajshirke (2017), Navjivanraje Pawar (2018), Subhash Awale, Vijay Bapat, Sushma Kulkarni, Sanjay Karmarkar, H. Y. Kolwale, Vivek Naik, Sanjay Kulkarni, Vinay Kulkarni, Shivaji Upase, Eknath Patil.. & Many More";
 
-var AlumniView = () => `
+const AlumniView = () => `
   <div class="container section-py">
     
     <!-- Top Text Banner -->
@@ -394,14 +304,9 @@ var AlumniView = () => `
 AlumniView.init = () => {};
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/clubs.js
-// ==========================================
-
-var clubData = [
+// --- views/clubs.js ---
+const clubData = [
   { id: "codechef", name: "CodeChef WCE", type: "Technical", icon: "https://upload.wikimedia.org/wikipedia/en/thumb/7/7b/Codechef_logo.svg/1200px-Codechef_logo.svg.png", desc: "Building competitive programming culture.", link: "https://codechef-wce-chapter.vercel.app/" },
   { id: "wlug", name: "WLUG", type: "Technical", icon: "https://www.wcewlug.org/favicon.ico", desc: "Walchand Linux Users Group - Spreading Open Source.", link: "https://www.wcewlug.org/" },
   { id: "acses", name: "ACSES", type: "Technical", icon: "https://wceacses.in/favicon.ico", desc: "Association of Computer Science & Engg Students.", link: "https://wceacses.in/" },
@@ -415,7 +320,7 @@ var clubData = [
   { id: "nss", name: "NSS WCE", type: "Social", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Logo_of_the_National_Service_Scheme.svg/1200px-Logo_of_the_National_Service_Scheme.svg.png", desc: "National Service Scheme - Not Me, But You.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" }
 ];
 
-var ClubsView = () => `
+const ClubsView = () => `
   <div class="container section-py">
     
     <div class="text-center mb-4 fade-in">
@@ -457,8 +362,8 @@ var ClubsView = () => `
 
 ClubsView.init = () => {
   // Filters
-  var filters = document.querySelectorAll('.club-filter');
-  var cards = document.querySelectorAll('.club-card');
+  const filters = document.querySelectorAll('.club-filter');
+  const cards = document.querySelectorAll('.club-card');
 
   filters.forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -469,13 +374,13 @@ ClubsView.init = () => {
         f.style.border = '2px solid var(--primary)';
       });
 
-      var target = e.target;
+      const target = e.target;
       target.classList.add('active');
       target.style.background = 'var(--primary)';
       target.style.color = 'white';
       target.style.border = 'none';
 
-      var type = target.getAttribute('data-filter');
+      const type = target.getAttribute('data-filter');
 
       cards.forEach(card => {
         if (type === 'All' || card.getAttribute('data-type').includes(type) || (type === "Strategy" && card.getAttribute('data-type') === "Social")) {
@@ -490,14 +395,9 @@ ClubsView.init = () => {
 
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/coders.js
-// ==========================================
-
-var CodersView = () => `
+// --- views/coders.js ---
+const CodersView = () => `
   <div class="container section-py">
     
     <div style="background: #0f172a; border-radius: 24px; padding: 4rem; color: white; text-align: center; position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);" class="fade-in">
@@ -577,7 +477,7 @@ var CodersView = () => `
 `;
 
 CodersView.init = () => {
-  var btns = document.querySelectorAll('.btn-game');
+  const btns = document.querySelectorAll('.btn-game');
   btns.forEach(btn => {
     btn.style.padding = '0.5rem 2rem';
     btn.style.borderRadius = '30px';
@@ -599,14 +499,9 @@ CodersView.init = () => {
 
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/lostfound.js
-// ==========================================
-
-var LostFoundView = () => `
+// --- views/lostfound.js ---
+const LostFoundView = () => `
   <div class="container section-py" style="max-width: 700px; margin: 0 auto;">
     
     <div class="text-center mb-4 fade-in">
@@ -659,11 +554,11 @@ var LostFoundView = () => `
 `;
 
 LostFoundView.init = () => {
-  var btnLost = document.getElementById('btn-lost');
-  var btnFound = document.getElementById('btn-found');
-  var slider = document.getElementById('lf-slider');
-  var dyn1 = document.getElementById('dyn-action');
-  var dyn2 = document.getElementById('dyn-action-2');
+  const btnLost = document.getElementById('btn-lost');
+  const btnFound = document.getElementById('btn-found');
+  const slider = document.getElementById('lf-slider');
+  const dyn1 = document.getElementById('dyn-action');
+  const dyn2 = document.getElementById('dyn-action-2');
 
   btnLost.addEventListener('click', () => {
     slider.style.left = '0.5rem';
@@ -690,14 +585,9 @@ LostFoundView.init = () => {
 
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/history.js
-// ==========================================
-
-var HistoryView = () => `
+// --- views/history.js ---
+const HistoryView = () => `
   <div class="container section-py">
     <div class="text-center mb-5 fade-in">
         <h2 style="font-size: 4.5rem; font-weight: 900; background: linear-gradient(135deg, #0a0b5b, #ffb800); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing:-2px;">The WCE Legacy</h2>
@@ -784,139 +674,163 @@ var HistoryView = () => `
 `;
 
 HistoryView.init = () => {
-    var prog = document.getElementById('prog-line');
+    const prog = document.getElementById('prog-line');
     window.addEventListener('scroll', () => {
         if(!prog) return;
-        var scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
         prog.style.height = scrolled + '%';
     });
 };
 
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/academics.js
-// ==========================================
-
-var academicsData = [
-  { id: 'civil', name: 'Dept. of Civil Engineering', est: 1947, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/Civil-Engg.jpg', link: 'https://walchandsangli.ac.in/department-of-civil-engineering/overview-ce/', desc: 'The bedrock of infrastructure studies since 1947. Specializes in structural, environmental, and geotech excellence.' },
-  { id: 'appmech', name: 'Dept. of Applied Mechanics', est: 1947, img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=400', link: 'https://walchandsangli.ac.in/department-of-applied-mechanics/overview-am/', desc: 'Leading research in structural engineering, materials, and earthquake resistant design.' },
-  { id: 'mech', name: 'Dept. of Mechanical Engineering', est: 1947, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/Mechanical-Engg.jpg', link: 'https://walchandsangli.ac.in/department-of-mechanical-engineering/', desc: 'Driving innovation in automotive, robotics, and thermal sciences with advanced tool rooms and design labs.' },
-  { id: 'elec', name: 'Dept. of Electrical Engineering', est: 1947, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/Electrical-Engg.jpg', link: 'https://walchandsangli.ac.in/department-of-electrical-engineering/', desc: 'Powering the future through core electrical research, smart grids, and renewable energy integration.' },
-  { id: 'eln', name: 'Dept. of Electronics Engineering', est: 1986, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/Electronics-Engg.jpg', link: 'https://walchandsangli.ac.in/department-of-electronics-engineering/', desc: 'Pioneering in VLSI, embedded systems, and telecommunications for the digital age.' },
-  { id: 'cse', name: 'Dept. of Computer Science & Engg', est: 1986, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/CSE.jpg', link: 'https://walchandsangli.ac.in/department-of-computer-science-and-engineering/', desc: 'The hub of software innovation, competitive coding, and high-tier placements in global giants.' },
-  { id: 'it', name: 'Dept. of Information Technology', est: 2001, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/IT.jpg', link: 'https://walchandsangli.ac.in/department-of-information-technology/', desc: 'Focusing on cloud computing, cybersecurity, and data science for the evolving software landscape.' },
-  { id: 'humanities', name: 'Dept. of Humanities & Sciences', est: 1947, img: 'https://images.unsplash.com/photo-1523050335102-c3250c85b309?auto=format&fit=crop&q=80&w=400', link: 'https://walchandsangli.ac.in/department-of-humanities-and-sciences/', desc: 'Foundational sciences and professional communication for all engineering disciplines.' },
-  { id: 'aiml', name: 'Dept. of AI & Machine Learning', est: 2021, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/AIML.jpg', link: 'https://walchandsangli.ac.in/department-of-artificial-intelligence/', desc: 'Nurturing future AI architects through deep learning and intelligent systems research.' },
-  { id: 'robotics', name: 'Dept. of Robotics & Automation', est: 2020, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/Robotics.jpg', link: 'https://walchandsangli.ac.in/department-of-robotics-and-automation/', desc: 'Bridging the gap between manual and machine through advanced automation protocols.' },
-  { id: 'circ', name: 'Center of CIRCLE', est: 2021, img: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=400', link: 'https://walchandsangli.ac.in/circle/overview-circle/', desc: 'Center of Inter & Multidisciplinary Research Collaboration and Learning Excellence.' }
+// --- views/academics.js ---
+const academicsData = [
+  { id: 'civil', name: 'Civil Engineering', est: 1947, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/Civil-Engg.jpg', link: 'https://walchandsangli.ac.in/department-of-civil-engineering/overview-ce/', desc: 'The bedrock of infrastructure studies since 1947. Specializes in structural, environmental, and geotech excellence.' },
+  { id: 'mech', name: 'Mechanical Engineering', est: 1947, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/Mechanical-Engg.jpg', link: 'https://walchandsangli.ac.in/department-of-mechanical-engineering/', desc: 'Driving innovation in automotive, robotics, and thermal sciences with advanced tool rooms and design labs.' },
+  { id: 'elec', name: 'Electrical Engineering', est: 1947, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/Electrical-Engg.jpg', link: 'https://walchandsangli.ac.in/department-of-electrical-engineering/', desc: 'Powering the future through core electrical research, smart grids, and renewable energy integration.' },
+  { id: 'eln', name: 'Electronics Engineering', est: 1986, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/Electronics-Engg.jpg', link: 'https://walchandsangli.ac.in/department-of-electronics-engineering/', desc: 'Pioneering in VLSI, embedded systems, and telecommunications for the digital age.' },
+  { id: 'cse', name: 'Computer Science & Engg', est: 1986, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/CSE.jpg', link: 'https://walchandsangli.ac.in/department-of-computer-science-and-engineering/', desc: 'The hub of software innovation, competitive coding, and high-tier placements in global giants.' },
+  { id: 'it', name: 'Information Technology', est: 2001, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/IT.jpg', link: 'https://walchandsangli.ac.in/department-of-information-technology/', desc: 'Focusing on cloud computing, cybersecurity, and data science for the evolving software landscape.' },
+  { id: 'aiml', name: 'AI & Machine Learning', est: 2021, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/AIML.jpg', link: 'https://walchandsangli.ac.in/department-of-artificial-intelligence/', desc: 'Nurturing future AI architects through deep learning and intelligent systems research.' },
+  { id: 'robotics', name: 'Robotics & Automation', est: 2020, img: 'https://walchandsangli.ac.in/wp-content/uploads/2023/12/Robotics.jpg', link: 'https://walchandsangli.ac.in/department-of-robotics-and-automation/', desc: 'Bridging the gap between manual and machine through advanced automation protocols.' }
 ];
 
-var AcademicsView = () => `
+const AcademicsView = () => `
   <div class="container section-py">
     <div class="text-center mb-5 fade-in">
-        <h2 style="font-size:3.5rem; font-weight:900; color:var(--primary); letter-spacing:-1px;">Departments at WCE</h2>
-        <p style="font-size:1.25rem; color:var(--text-muted); max-width:850px; margin:1rem auto; line-height:1.7;">
-            Walchand College of Engineering offers a diverse array of programs across foundational, core, and futuristic engineering disciplines.
+        <h2 style="font-size:3.5rem; font-weight:800; color:var(--primary);">Academic Departments</h2>
+        <p style="font-size:1.2rem; color:var(--text-muted); max-width:800px; margin:0 auto;">
+            Our academic portfolio spans core, circuit, and futuristic engineering disciplines, each boasting NABL accredited labs and a legacy of research.
         </p>
     </div>
 
-    <!-- Department Grid -->
-    <div class="grid-3" style="gap:2rem;">
+    <div class="grid-3">
         ${academicsData.map(dept => `
-            <div class="hover-lift glass-effect" style="border-radius:25px; overflow:hidden; border:1px solid rgba(0,0,0,0.05); background:#fff;">
-                <div style="height:230px; overflow:hidden; position:relative;">
-                    <img src="${dept.img}" loading="lazy" style="width:100%; height:100%; object-fit:cover;">
-                    <div style="position:absolute; top:15px; right:15px; background:rgba(0,0,51,0.7); backdrop-filter:blur(5px); color:white; padding:5px 12px; border-radius:10px; font-weight:bold; font-size:0.8rem;">Estd: ${dept.est}</div>
+            <a href="${dept.link}" target="_blank" class="hover-lift glass-effect" style="display:block; border-radius:25px; overflow:hidden; border:1px solid rgba(0,0,0,0.05); text-decoration:none;">
+                <div style="height:220px; overflow:hidden; position:relative;">
+                    <img src="${dept.img}?auto=format,compress&w=600&q=70" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=400'" style="width:100%; height:100%; object-fit:cover;">
+                    <span style="position:absolute; bottom:15px; left:15px; background:var(--secondary); color:var(--primary); padding:5px 15px; border-radius:10px; font-weight:bold; font-size:0.8rem;">Estd: ${dept.est}</span>
                 </div>
-                <div style="padding:1.8rem;">
-                    <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:0.8rem; font-weight:800;">${dept.name}</h3>
-                    <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.6; height:75px; overflow:hidden;">${dept.desc}</p>
-                    <a href="${dept.link}" target="_blank" style="margin-top:1.2rem; color:var(--primary); font-weight:bold; text-decoration:none; display:flex; align-items:center; gap:8px;" class="hover-lift">
-                        View Department Portal <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.8rem;"></i>
-                    </a>
+                <div style="padding:1.5rem;">
+                    <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:0.75rem;">${dept.name}</h3>
+                    <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.6;">${dept.desc}</p>
+                    <div style="margin-top:1rem; color:var(--primary); font-weight:bold; display:flex; align-items:center; gap:8px;">
+                        Explore Portal <i class="fa-solid fa-arrow-right"></i>
+                    </div>
                 </div>
-            </div>
+            </a>
         `).join('')}
     </div>
 
-    <!-- Programmes and Intake Capacity Table -->
-    <div class="fade-in" style="margin-top:7rem; background:white; padding:4rem; border-radius:40px; box-shadow:0 30px 60px rgba(0,0,0,0.05); border:1px solid #eee;">
+    <!-- Programmes & Intake Capacity Table -->
+    <div class="fade-in" style="margin-top:6rem;">
         <div class="text-center mb-5">
-            <h2 style="font-size:2.8rem; color:var(--primary); font-weight:800;">Programmes & Intake Capacity</h2>
-            <p style="color:var(--text-muted); font-size:1.1rem; margin-top:10px;">Official intake figures for the current academic session.</p>
+            <h2 style="font-size:2.5rem; color:var(--primary);">Programmes & Intake Capacity</h2>
+            <p style="color:var(--text-muted);">Current capacity for UG and PG programs as per AICTE/DTE norms.</p>
         </div>
         
-        <div style="overflow-x:auto;">
-            <table style="width:100%; border-collapse: collapse; min-width:800px;">
+        <div class="glass-effect" style="border-radius:20px; overflow:hidden; border:1px solid rgba(0,0,0,0.05);">
+            <table style="width:100%; border-collapse: collapse; text-align:left;">
                 <thead>
                     <tr style="background:var(--primary); color:white;">
-                        <th style="padding:1.2rem 1.5rem; text-align:left; border-radius:15px 0 0 0;">Department</th>
-                        <th style="padding:1.2rem 1.5rem; text-align:center;">UG (B.Tech)</th>
-                        <th style="padding:1.2rem 1.5rem; text-align:center;">PG (M.Tech)</th>
-                        <th style="padding:1.2rem 1.5rem; text-align:center;">Diploma</th>
-                        <th style="padding:1.2rem 1.5rem; text-align:center; border-radius:0 15px 0 0;">Research (PhD)</th>
+                        <th style="padding:1.5rem;">Department / Discipline</th>
+                        <th style="padding:1.5rem;">UG (B.Tech)</th>
+                        <th style="padding:1.5rem;">PG (M.Tech)</th>
+                        <th style="padding:1.5rem;">Diploma</th>
+                        <th style="padding:1.5rem;">PhD</th>
                     </tr>
                 </thead>
-                <tbody style="font-size:1rem;">
-                    <tr style="border-bottom:1px solid #f0f0f0;">
-                        <td style="padding:1.2rem 1.5rem; font-weight:700; color:var(--primary);">Civil Engineering</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">60</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">30</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">40</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">Active</td>
+                <tbody>
+                    <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+                        <td style="padding:1.2rem;"><b>Civil Engineering</b></td>
+                        <td style="padding:1.2rem;">60</td>
+                        <td style="padding:1.2rem;">30 (2 Specs)</td>
+                        <td style="padding:1.2rem;">40</td>
+                        <td style="padding:1.2rem;">Available</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #f0f0f0; background:rgba(0,0,51,0.01);">
-                        <td style="padding:1.2rem 1.5rem; font-weight:700; color:var(--primary);">Mechanical Engineering</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">60</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">36</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">40</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">Active</td>
+                    <tr style="border-bottom:1px solid rgba(0,0,0,0.05); background:rgba(0,0,0,0.02);">
+                        <td style="padding:1.2rem;"><b>Mechanical Engineering</b></td>
+                        <td style="padding:1.2rem;">60</td>
+                        <td style="padding:1.2rem;">36 (2 Specs)</td>
+                        <td style="padding:1.2rem;">40</td>
+                        <td style="padding:1.2rem;">Available</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #f0f0f0;">
-                        <td style="padding:1.2rem 1.5rem; font-weight:700; color:var(--primary);">Electrical Engineering</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">60</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">18</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">40</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">Active</td>
+                    <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+                        <td style="padding:1.2rem;"><b>Electrical Engineering</b></td>
+                        <td style="padding:1.2rem;">60</td>
+                        <td style="padding:1.2rem;">18</td>
+                        <td style="padding:1.2rem;">40</td>
+                        <td style="padding:1.2rem;">Available</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #f0f0f0; background:rgba(0,0,51,0.01);">
-                        <td style="padding:1.2rem 1.5rem; font-weight:700; color:var(--primary);">Electronics Engineering</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">60</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">18</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">-</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">Active</td>
+                    <tr style="border-bottom:1px solid rgba(0,0,0,0.05); background:rgba(0,0,0,0.02);">
+                        <td style="padding:1.2rem;"><b>Electronics Engineering</b></td>
+                        <td style="padding:1.2rem;">60</td>
+                        <td style="padding:1.2rem;">18</td>
+                        <td style="padding:1.2rem;">-</td>
+                        <td style="padding:1.2rem;">Available</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #f0f0f0;">
-                        <td style="padding:1.2rem 1.5rem; font-weight:700; color:var(--primary);">Computer Science & Engg</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">120</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">30</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">-</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">Active</td>
+                    <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+                        <td style="padding:1.2rem;"><b>Computer Science & Engg</b></td>
+                        <td style="padding:1.2rem;">120</td>
+                        <td style="padding:1.2rem;">30</td>
+                        <td style="padding:1.2rem;">-</td>
+                        <td style="padding:1.2rem;">Available</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #f0f0f0; background:rgba(0,0,51,0.01);">
-                        <td style="padding:1.2rem 1.5rem; font-weight:700; color:var(--primary);">Information Technology</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">60</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">-</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">-</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">Active</td>
+                    <tr style="border-bottom:1px solid rgba(0,0,0,0.05); background:rgba(0,0,0,0.02);">
+                        <td style="padding:1.2rem;"><b>Information Technology</b></td>
+                        <td style="padding:1.2rem;">60</td>
+                        <td style="padding:1.2rem;">-</td>
+                        <td style="padding:1.2rem;">-</td>
+                        <td style="padding:1.2rem;">Available</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #f0f0f0;">
-                        <td style="padding:1.2rem 1.5rem; font-weight:700; color:var(--primary);">Robotics & Automation</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">60</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">-</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">-</td>
-                        <td style="padding:1.2rem 1.5rem; text-align:center;">-</td>
+                    <tr>
+                        <td style="padding:1.2rem;"><b>Futuristic (AIML/Robotics)</b></td>
+                        <td style="padding:1.2rem;">60+</td>
+                        <td style="padding:1.2rem;">-</td>
+                        <td style="padding:1.2rem;">-</td>
+                        <td style="padding:1.2rem;">-</td>
                     </tr>
                 </tbody>
             </table>
         </div>
-        <div style="margin-top:2rem; padding:1.5rem; background:rgba(252,185,0,0.05); border-radius:15px; border-left:4px solid var(--secondary); font-size:0.9rem; color:var(--text-dark);">
-            <i class="fa-solid fa-circle-info" style="margin-right:8px; color:var(--secondary);"></i> 
-            <b>Note:</b> WCE is an autonomous institute affiliated with Shivaji University. All UG programs are NBA accredited.
+        <p style="margin-top:1.5rem; color:var(--text-muted); font-size:0.85rem; text-align:center;">
+            * All UG programs are NBA Accredited. M.Tech intake varies by specialization year.
+        </p>
+    </div>
+
+    <!-- Additional Programs -->
+    <div style="margin-top:6rem; border-top:1px solid var(--border-muted); padding-top:4rem;">
+        <div class="grid-2" style="align-items:center;">
+            <div>
+                <h2 style="font-size:2.5rem; color:var(--primary); margin-bottom:1.5rem;">Research & Multidisciplinary</h2>
+                <p style="color:var(--text-muted); font-size:1.1rem; line-height:1.8; margin-bottom:2rem;">
+                    Beyond standard departments, WCE hosts the <b>CIRCLE</b> initiative for multidisciplinary learning and the <b>Applied Mechanics</b> department for core structural research.
+                </p>
+                <div style="display:flex; gap:1rem;">
+                    <button class="btn-primary hover-lift" onclick="window.open('https://walchandsangli.ac.in/circle/overview-circle/', '_blank')">CIRCLE Overview</button>
+                    <button class="btn-secondary hover-lift" onclick="window.open('https://walchandsangli.ac.in/department-of-applied-mechanics/overview-am/', '_blank')">Applied Mechanics</button>
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                <div class="glass-effect" style="padding:2rem; border-radius:20px; text-align:center;">
+                    <i class="fa-solid fa-microscope" style="font-size:2.5rem; color:var(--primary); margin-bottom:1rem;"></i>
+                    <h4>NABL Labs</h4>
+                </div>
+                <div class="glass-effect" style="padding:2rem; border-radius:20px; text-align:center;">
+                    <i class="fa-solid fa-certificate" style="font-size:2.5rem; color:var(--secondary); margin-bottom:1rem;"></i>
+                    <h4>NBA Accredited</h4>
+                </div>
+                <div class="glass-effect" style="padding:2rem; border-radius:20px; text-align:center;">
+                    <i class="fa-solid fa-brain" style="font-size:2.5rem; color:var(--accent); margin-bottom:1rem;"></i>
+                    <h4>AICTE IDEA Lab</h4>
+                </div>
+                <div class="glass-effect" style="padding:2rem; border-radius:20px; text-align:center;">
+                    <i class="fa-solid fa-graduation-cap" style="font-size:2.5rem; color:var(--primary); margin-bottom:1rem;"></i>
+                    <h4>PG & PhD Hub</h4>
+                </div>
+            </div>
         </div>
     </div>
   </div>
@@ -925,14 +839,9 @@ var AcademicsView = () => `
 AcademicsView.init = () => {};
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/admissions.js
-// ==========================================
-
-var AdmissionsView = () => `
+// --- views/admissions.js ---
+const AdmissionsView = () => `
   <div class="container section-py">
     <div class="text-center mb-5 fade-in">
       <h2 style="font-size: 4rem; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing:-2px;">Admissions Predictor V3</h2>
@@ -1051,13 +960,13 @@ var AdmissionsView = () => `
 `;
 
 AdmissionsView.init = () => {
-    var form = document.getElementById('predictor-form');
-    var output = document.getElementById('predictor-output');
+    const form = document.getElementById('predictor-form');
+    const output = document.getElementById('predictor-output');
 
     if(form) {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            var score = parseFloat(document.getElementById('adm-score').value);
+            const score = parseFloat(document.getElementById('adm-score').value);
             
             output.innerHTML = '<div style="text-align:center; padding:3rem;"><div class="spinner"></div><p style="margin-top:1rem; color:var(--text-muted); font-weight:bold;">Calculating probabilistic outcomes...</p></div>';
             output.style.display = 'block';
@@ -1107,14 +1016,9 @@ AdmissionsView.init = () => {
 
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/officials.js
-// ==========================================
-
-var OfficialsView = () => `
+// --- views/officials.js ---
+const OfficialsView = () => `
   <div class="container section-py">
     <div class="text-center mb-4 fade-in">
       <div style="display:inline-block; padding: 5px 12px; background: rgba(252, 185, 0, 0.2); color: var(--secondary); font-weight:800; border-radius:20px; font-size:0.85rem; margin-bottom:1rem; letter-spacing:1px; text-transform:uppercase;">
@@ -1222,14 +1126,9 @@ OfficialsView.init = () => {};
 
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/sports.js
-// ==========================================
-
-var SportsView = () => `
+// --- views/sports.js ---
+const SportsView = () => `
   <div class="container section-py">
     <div class="text-center mb-5 fade-in">
         <h2 style="font-size:3.5rem; font-weight:800; color:var(--primary);">Sports & Gymkhana</h2>
@@ -1315,14 +1214,9 @@ var SportsView = () => `
 SportsView.init = () => {};
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/careers.js
-// ==========================================
-
-var CareersView = () => `
+// --- views/careers.js ---
+const CareersView = () => `
   <div class="container section-py">
     <!-- Header -->
     <div class="text-center mb-4 fade-in">
@@ -1417,8 +1311,8 @@ var CareersView = () => `
 
 CareersView.init = () => {
     // We are sure Chart JS is appended in index.html
-    var pieCanvas = document.getElementById('placementPieChart');
-    var barCanvas = document.getElementById('packageBarChart');
+    const pieCanvas = document.getElementById('placementPieChart');
+    const barCanvas = document.getElementById('packageBarChart');
 
     if (pieCanvas && window.Chart) {
         new Chart(pieCanvas, {
@@ -1481,14 +1375,9 @@ CareersView.init = () => {
 
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/administration.js
-// ==========================================
-
-var AdministrationView = () => `
+// --- views/administration.js ---
+const AdministrationView = () => `
   <div class="container section-py">
     <div class="text-center mb-5 fade-in">
       <h2 style="font-size: 3.5rem; font-weight: 800; background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Leadership & Governance</h2>
@@ -1607,17 +1496,13 @@ var AdministrationView = () => `
 AdministrationView.init = () => {};
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/campus.js
-// ==========================================
-
-var CampusView = () => `
-  <div style="position:relative; width:100%; height:60vh; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-    <video autoplay muted loop id="bg-video" style="position:absolute; min-width:100%; min-height:100%; z-index:-1; object-fit:cover; filter: brightness(0.6);">
+// --- views/campus.js ---
+const CampusView = () => `
+  <div style="position:relative; width:100%; height:60vh; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#0a0b5b;">
+    <video autoplay muted loop id="bg-video" style="position:absolute; min-width:100%; min-height:100%; z-index:-1; object-fit:cover; filter: brightness(0.6);" poster="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Main-Building.jpg">
       <source src="videoplayback.mp4" type="video/mp4">
+      <source src="https://walchandsangli.ac.in/wp-content/uploads/2024/02/Campus-Video.mp4" type="video/mp4">
     </video>
     <div class="text-center fade-in" style="z-index:1; color:white;">
       <h1 style="font-size:4.5rem; color:white; font-weight:900; letter-spacing:-2px; text-shadow:0 10px 30px rgba(0,0,0,0.5);">Campus Heritage</h1>
@@ -1626,60 +1511,15 @@ var CampusView = () => `
   </div>
 
   <div class="container section-py">
-    <!-- Infrastructure Video Section (Requested) -->
-    <div class="fade-in" style="margin-bottom:6rem; background:white; padding:3rem; border-radius:30px; box-shadow:0 20px 50px rgba(0,0,0,0.1);">
-        <div class="text-center mb-4">
-            <h2 style="font-size:2.5rem; color:var(--primary); margin-bottom:1rem;">Campus Overview & Infrastructure</h2>
-            <p style="color:var(--text-muted); font-size:1.1rem;">Take a cinematic tour of our 100+ acre autonomous campus legacy.</p>
-        </div>
-        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:20px; box-shadow:0 15px 35px rgba(0,0,0,0.2);">
-            <iframe 
-                src="https://www.youtube.com/embed/FOf6W9f76aY?autoplay=0&mute=1&loop=1&playlist=FOf6W9f76aY" 
-                style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
-            </iframe>
-        </div>
-    </div>
-
     <!-- Navigation Tabs -->
     <div style="display:flex; justify-content:center; gap:10px; margin-bottom:4rem; flex-wrap:wrap;">
-        <button class="campus-tab active" onclick="showCampusTab('historical')">📜 Historical Places</button>
-        <button class="campus-tab" onclick="showCampusTab('academic')">🏛️ Academic Buildings</button>
+        <button class="campus-tab active" onclick="showCampusTab('academic')">🏛️ Academic Buildings</button>
         <button class="campus-tab" onclick="showCampusTab('infra')">🏗️ Infrastructure</button>
         <button class="campus-tab" onclick="showCampusTab('diploma')">🎓 Diploma Wing</button>
     </div>
 
-    <!-- Historical Places Section -->
-    <div id="tab-historical" class="campus-content-section active">
-        <h2 style="font-size:2.5rem; margin-bottom:2rem; text-align:center;">Iconic Heritage Sites</h2>
-        <div class="grid-3">
-            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
-                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Main-Building.jpg" style="width:100%; height:250px; object-fit:cover;">
-                <div style="padding:1.5rem;">
-                    <h3 style="margin-bottom:0.5rem;">Main Building (1947)</h3>
-                    <p style="font-size:0.9rem; color:var(--text-muted);">The architectural soul of WCE, symbolizing our foundation and academic rigor since independence.</p>
-                </div>
-            </div>
-            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
-                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Tilak-Hall.jpg" style="width:100%; height:250px; object-fit:cover;">
-                <div style="padding:1.5rem;">
-                    <h3 style="margin-bottom:0.5rem;">Tilak Hall</h3>
-                    <p style="font-size:0.9rem; color:var(--text-muted);">A historic auditorium that has hosted noble thinkers, visionary leaders, and legendary cultural events.</p>
-                </div>
-            </div>
-            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
-                <img src="https://walchandsangli.ac.in/wp-content/uploads/Ganesh-Temple.jpeg" style="width:100%; height:250px; object-fit:cover;">
-                <div style="padding:1.5rem;">
-                    <h3 style="margin-bottom:0.5rem;">Ganpati Mandir</h3>
-                    <p style="font-size:0.9rem; color:var(--text-muted);">A serene landmark within the campus, offering spiritual solace to students and faculty alike.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Academic Buildings -->
-    <div id="tab-academic" class="campus-content-section">
+    <div id="tab-academic" class="campus-content-section active">
         <h2 style="font-size:2.5rem; margin-bottom:2rem; text-align:center;">Centers of Learning</h2>
         <div class="grid-2">
             <div class="hover-lift" style="display:flex; background:white; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.05);">
@@ -1834,14 +1674,9 @@ CampusView.init = () => {
 
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: views/services.js
-// ==========================================
-
-var ServicesView = () => `
+// --- views/services.js ---
+const ServicesView = () => `
   <div class="container section-py text-center">
     
     <div class="fade-in mb-4">
@@ -1877,13 +1712,8 @@ var ServicesView = () => `
 ServicesView.init = () => { };
 
 
-; // Global Scoping Guard
 
-
-// ==========================================
-// FILE: js/router.js
-// ==========================================
-
+// --- js/router.js ---
 // App routing and loading
 
 
@@ -1901,7 +1731,7 @@ ServicesView.init = () => { };
 
 
 // Map paths to functions that return HTML strings
-var routes = {
+const routes = {
   '/': HomeView,
   '/alumni': AlumniView,
   '/clubs': ClubsView,
@@ -1918,7 +1748,7 @@ var routes = {
 };
 
 // Simple Fallback View
-var NotFoundView = () => `
+const NotFoundView = () => `
   <div class="container section-py text-center">
     <h2>Page in Development</h2>
     <p class="mb-4">This section is currently being constructed with the best UI possible.</p>
@@ -1927,13 +1757,13 @@ var NotFoundView = () => `
 `;
 
 window.addEventListener('hashchange', () => {
-    var path = window.location.hash.slice(1) || '/';
+    const path = window.location.hash.slice(1) || '/';
     navigateTo(path, false);
 });
 
 async function navigateTo(path, updateHash = true) {
-  var root = document.getElementById('app-root');
-  var loading = document.getElementById('loading-screen');
+  const root = document.getElementById('app-root');
+  const loading = document.getElementById('loading-screen');
 
   if (!root) return;
 
@@ -1949,8 +1779,8 @@ async function navigateTo(path, updateHash = true) {
   await new Promise(resolve => setTimeout(resolve, 150));
 
   // Change view
-  var lang = localStorage.getItem('selectedLanguage') || 'en';
-  var View = routes[path] || routes['/'] || NotFoundView;
+  const lang = localStorage.getItem('selectedLanguage') || 'en';
+  const View = routes[path] || routes['/'] || NotFoundView;
   
   try {
       root.innerHTML = View(lang);
@@ -1974,13 +1804,117 @@ async function navigateTo(path, updateHash = true) {
   loading.classList.remove('active');
 }
 
-; // Global Scoping Guard
+
+// --- js/translations.js ---
+const translations = {
+  en: {
+    home: "Home",
+    academics: "Academics",
+    admissions: "Admissions Predictor",
+    careers: "Placements & Career",
+    clubs: "Club Culture",
+    history: "History (Legacy)",
+    alumni: "Alumni",
+    sports: "Sports & Social",
+    coders: "Coders Leaderboard",
+    lostfound: "Lost & Found",
+    officials: "Officials (R&D/Cells)",
+    administration: "Administration",
+    campus: "Campus Heritage",
+    connect_title: "Connect With Walchand College",
+    quick_links: "Quick Links",
+    campus_life: "Campus Life",
+    campus_env: "Campus Environment",
+    search: "Search",
+    events: "Events",
+    notifications: "Notifications",
+    map: "Campus Map",
+    virtual_tour: "Virtual Tour",
+    online_services: "Online Platforms",
+    hero_title: "Engineering The Future of India.",
+    hero_subtitle: "Autonomous Institute. Unparalleled Pedagogy. Empowering the brightest minds with the absolute best campus opportunities.",
+    predict_btn: "🎯 Predict Your Branch",
+    placements_btn: "📈 Placements Grid",
+    highlights_title: "Institutional Highlights",
+    placement_rate: "Overall Placement",
+    highest_pkg: "Highest Package",
+    avg_pkg: "Average Package",
+    active_mous: "Active MoUs"
+  },
+  mr: {
+    home: "मुख्य पान",
+    academics: "शैक्षणिक विभाग",
+    admissions: "प्रवेश अंदाज",
+    careers: "प्लेसमेंट आणि करिअर",
+    clubs: "क्लब संस्कृती",
+    history: "इतिहास (वारसा)",
+    alumni: "माजी विद्यार्थी",
+    sports: "क्रीडा आणि सामाजिक",
+    coders: "कोडर्स लीडरबोर्ड",
+    lostfound: "हरवलेले आणि सापडलेले",
+    officials: "अधिकारी (R&D/सेल्स)",
+    administration: "प्रशासन",
+    campus: "कॅम्पस वारसा",
+    connect_title: "वालचंद कॉलेजशी कनेक्ट व्हा",
+    quick_links: "द्रुत दुवे",
+    campus_life: "कॅम्पस जीवन",
+    campus_env: "कॅम्पस वातावरण",
+    search: "शोधा",
+    events: "कार्यक्रम",
+    notifications: "सूचना",
+    map: "कॅम्पस नकाशा",
+    virtual_tour: "व्हर्च्युअल टूर",
+    online_services: "ऑनलाइन प्लॅटफॉर्म",
+    hero_title: "भारताचे भविष्य घडवणारे अभियांत्रिकी.",
+    hero_subtitle: "स्वायत्त संस्था. अतुलनीय शिक्षणशास्त्र. सर्वोत्तम कॅम्पस संधींसह तेजस्वी मनांना सक्षम करणे.",
+    predict_btn: "🎯 तुमची शाखा भाकीत करा",
+    placements_btn: "📈 प्लेसमेंट ग्रिड",
+    highlights_title: "संस्थात्मक ठळक वैशिष्ट्ये",
+    placement_rate: "एकूण प्लेसमेंट",
+    highest_pkg: "सर्वोच्च पॅकेज",
+    avg_pkg: "सरासरी पॅकेज",
+    active_mous: "सक्रिय सामंजस्य करार"
+  },
+  hi: {
+    home: "होम",
+    academics: "अकादमिक",
+    admissions: "प्रवेश भविष्यवक्ता",
+    careers: "प्लेसमेंट और करियर",
+    clubs: "क्लब संस्कृति",
+    history: "इतिहास (विरासत)",
+    alumni: "पूर्व छात्र",
+    sports: "खेल और सामाजिक",
+    coders: "कोडर्स लीडरबोर्ड",
+    lostfound: "खोया और पाया",
+    officials: "अधिकारी (आर एंड डी)",
+    administration: "प्रशासन",
+    campus: "कैंपस विरासत",
+    connect_title: "वालचंद कॉलेज से जुड़ें",
+    quick_links: "त्वरित लिंक",
+    campus_life: "कैंपस जीवन",
+    campus_env: "कैंपस पर्यावरण",
+    search: "खोजें",
+    events: "कार्यक्रम",
+    notifications: "सूचनाएं",
+    map: "कैंपस मानचित्र",
+    virtual_tour: "वर्चुअल टूर",
+    online_services: "ऑनलाइन प्लेटफॉर्म",
+    hero_title: "भारत के भविष्य का इंजीनियरिंग।",
+    hero_subtitle: "स्वायत्त संस्थान। अद्वितीय शिक्षाशास्त्र। सर्वोत्तम परिसर के अवसरों के साथ उज्ज्वल दिमागों को सशक्त बनाना।",
+    predict_btn: "🎯 अपनी शाखा का अनुमान लगाएं",
+    placements_btn: "📈 प्लेसमेंट ग्रिड",
+    highlights_title: "संस्थात्मक मुख्य बातें",
+    placement_rate: "कुल प्लेसमेंट",
+    highest_pkg: "उच्चतम पैकेज",
+    avg_pkg: "औसत पैकेज",
+    active_mous: "सक्रिय समझौता ज्ञापन"
+  }
+};
 
 
-// ==========================================
-// FILE: js/main.js
-// ==========================================
 
+
+// --- js/main.js ---
 // IRONCLAD INITIALIZATION - Executing immediately as script is at the end of index.html
 (function () {
   // Prevent double initialization
@@ -2178,4 +2112,4 @@ async function navigateTo(path, updateHash = true) {
 
 })();
 
-; // Global Scoping Guard
+

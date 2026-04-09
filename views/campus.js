@@ -1,7 +1,8 @@
 const CampusView = () => `
-  <div style="position:relative; width:100%; height:60vh; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-    <video autoplay muted loop id="bg-video" style="position:absolute; min-width:100%; min-height:100%; z-index:-1; object-fit:cover; filter: brightness(0.6);">
+  <div style="position:relative; width:100%; height:60vh; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#0a0b5b;">
+    <video autoplay muted loop id="bg-video" style="position:absolute; min-width:100%; min-height:100%; z-index:-1; object-fit:cover; filter: brightness(0.6);" poster="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Main-Building.jpg">
       <source src="videoplayback.mp4" type="video/mp4">
+      <source src="https://walchandsangli.ac.in/wp-content/uploads/2024/02/Campus-Video.mp4" type="video/mp4">
     </video>
     <div class="text-center fade-in" style="z-index:1; color:white;">
       <h1 style="font-size:4.5rem; color:white; font-weight:900; letter-spacing:-2px; text-shadow:0 10px 30px rgba(0,0,0,0.5);">Campus Heritage</h1>
@@ -10,60 +11,15 @@ const CampusView = () => `
   </div>
 
   <div class="container section-py">
-    <!-- Infrastructure Video Section (Requested) -->
-    <div class="fade-in" style="margin-bottom:6rem; background:white; padding:3rem; border-radius:30px; box-shadow:0 20px 50px rgba(0,0,0,0.1);">
-        <div class="text-center mb-4">
-            <h2 style="font-size:2.5rem; color:var(--primary); margin-bottom:1rem;">Campus Overview & Infrastructure</h2>
-            <p style="color:var(--text-muted); font-size:1.1rem;">Take a cinematic tour of our 100+ acre autonomous campus legacy.</p>
-        </div>
-        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:20px; box-shadow:0 15px 35px rgba(0,0,0,0.2);">
-            <iframe 
-                src="https://www.youtube.com/embed/FOf6W9f76aY?autoplay=0&mute=1&loop=1&playlist=FOf6W9f76aY" 
-                style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
-            </iframe>
-        </div>
-    </div>
-
     <!-- Navigation Tabs -->
     <div style="display:flex; justify-content:center; gap:10px; margin-bottom:4rem; flex-wrap:wrap;">
-        <button class="campus-tab active" onclick="showCampusTab('historical')">📜 Historical Places</button>
-        <button class="campus-tab" onclick="showCampusTab('academic')">🏛️ Academic Buildings</button>
+        <button class="campus-tab active" onclick="showCampusTab('academic')">🏛️ Academic Buildings</button>
         <button class="campus-tab" onclick="showCampusTab('infra')">🏗️ Infrastructure</button>
         <button class="campus-tab" onclick="showCampusTab('diploma')">🎓 Diploma Wing</button>
     </div>
 
-    <!-- Historical Places Section -->
-    <div id="tab-historical" class="campus-content-section active">
-        <h2 style="font-size:2.5rem; margin-bottom:2rem; text-align:center;">Iconic Heritage Sites</h2>
-        <div class="grid-3">
-            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
-                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Main-Building.jpg" style="width:100%; height:250px; object-fit:cover;">
-                <div style="padding:1.5rem;">
-                    <h3 style="margin-bottom:0.5rem;">Main Building (1947)</h3>
-                    <p style="font-size:0.9rem; color:var(--text-muted);">The architectural soul of WCE, symbolizing our foundation and academic rigor since independence.</p>
-                </div>
-            </div>
-            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
-                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Tilak-Hall.jpg" style="width:100%; height:250px; object-fit:cover;">
-                <div style="padding:1.5rem;">
-                    <h3 style="margin-bottom:0.5rem;">Tilak Hall</h3>
-                    <p style="font-size:0.9rem; color:var(--text-muted);">A historic auditorium that has hosted noble thinkers, visionary leaders, and legendary cultural events.</p>
-                </div>
-            </div>
-            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
-                <img src="https://walchandsangli.ac.in/wp-content/uploads/Ganesh-Temple.jpeg" style="width:100%; height:250px; object-fit:cover;">
-                <div style="padding:1.5rem;">
-                    <h3 style="margin-bottom:0.5rem;">Ganpati Mandir</h3>
-                    <p style="font-size:0.9rem; color:var(--text-muted);">A serene landmark within the campus, offering spiritual solace to students and faculty alike.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Academic Buildings -->
-    <div id="tab-academic" class="campus-content-section">
+    <div id="tab-academic" class="campus-content-section active">
         <h2 style="font-size:2.5rem; margin-bottom:2rem; text-align:center;">Centers of Learning</h2>
         <div class="grid-2">
             <div class="hover-lift" style="display:flex; background:white; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.05);">

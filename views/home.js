@@ -2,34 +2,98 @@ const HomeView = (lang = 'en') => {
   const t = translations[lang] || translations.en;
   
   return `
-  <!-- PAGE 1: Cinematic Hero Section -->
-  <section id="hero-page" style="position:relative; height:calc(100vh - 80px); display:flex; align-items:center; justify-content:center; overflow:hidden; background: #000;">
-    <video autoplay muted loop playsinline style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; opacity:0.6; filter: brightness(0.5) contrast(1.1);">
-        <source src="https://walchandsangli.ac.in/wp-content/uploads/2024/02/Campus-Video.mp4" type="video/mp4">
-    </video>
-    <div class="container" style="position:relative; z-index:2; text-align:center; color:white;">
+  <!-- SECTION 1: Original Data-Dense Hero (Restored) -->
+  <div style="background: linear-gradient(135deg, var(--bg-light) 0%, white 100%); padding: 4rem 0; border-bottom: 1px solid var(--border-muted);">
+    <div class="container grid-2" style="align-items:center; gap: 3rem;">
+       
        <div class="fade-in">
-          <div style="display:inline-block; padding:8px 18px; background:rgba(252,185,0,0.25); border:1px solid var(--secondary); color:var(--secondary); font-weight:800; border-radius:30px; font-size:0.9rem; margin-bottom:1.5rem; letter-spacing:2px; text-transform:uppercase; backdrop-filter:blur(5px);">
-             Autonomous Legacy Since 1947
-          </div>
-          <h1 style="font-size: 5rem; font-weight:900; line-height:0.95; margin-bottom:1.5rem; text-shadow:0 15px 40px rgba(0,0,0,0.5); letter-spacing:-3px;">
-            ${t.hero_title}
-          </h1>
-          <p style="font-size: 1.5rem; max-width:800px; margin:0 auto 2.5rem auto; font-weight:400; opacity:0.9; line-height:1.6;">
-            ${t.hero_subtitle}
-          </p>
-          <div style="display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap;">
-            <button class="btn-primary" style="padding:1.2rem 3rem; font-size:1.2rem; border-radius:40px; background:var(--secondary); color:var(--primary); font-weight:900; box-shadow:0 15px 35px rgba(252,185,0,0.3);" onclick="document.querySelector('.nav-item[data-path=\\'/admissions\\']').click()">Admissions 2026</button>
-            <button class="btn-secondary" style="padding:1.2rem 3rem; font-size:1.2rem; border-radius:40px; background:rgba(255,255,255,0.1); border:2px solid #fff; color:#fff; font-weight:bold; backdrop-filter:blur(10px);" onclick="window.scrollTo({top: window.innerHeight, behavior: 'smooth'})">Understand Our Edge &darr;</button>
+         <div style="display:inline-block; padding: 5px 12px; background: rgba(2, 3, 129, 0.1); color: var(--primary); font-weight:800; border-radius:20px; font-size:0.85rem; margin-bottom:1rem; letter-spacing:1px; text-transform:uppercase;">
+           A Legacy Since 1947
+         </div>
+         <h1 style="font-size: 3.5rem; font-weight:800; color:var(--primary); line-height:1.1; margin-bottom: 1.5rem;">
+           ${t.hero_title}
+         </h1>
+         <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem;">
+           ${t.hero_subtitle}
+         </p>
+         <div style="display:flex; gap: 1rem; flex-wrap:wrap;">
+           <button class="btn-primary hover-lift" style="font-size:1.1rem; padding: 1rem 2rem; border-radius:30px;" onclick="document.querySelector('.nav-item[data-path=\\'/admissions\\']').click()">${t.predict_btn}</button>
+           <button class="btn-secondary hover-lift" style="font-size:1.1rem; padding: 1rem 2rem; border-radius:30px; border:2px solid var(--primary); color:var(--primary); background:transparent;" onclick="document.querySelector('.nav-item[data-path=\\'/careers\\']').click()">${t.placements_btn}</button>
+         </div>
+       </div>
+
+       <!-- Immediate Value Matrix -->
+       <div class="fade-in" style="animation-delay:0.3s;">
+          <div style="background:white; border-radius:20px; padding:2rem; box-shadow:0 20px 40px rgba(0,0,0,0.08); border:1px solid rgba(0,0,0,0.05); position:relative;">
+             <div style="position:absolute; top:-15px; right:-15px; background:var(--secondary); width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:bold; box-shadow:0 5px 15px rgba(252, 185, 0, 0.4);">
+                A+
+             </div>
+             <h3 style="color:var(--text-dark); margin-bottom:1.5rem; font-size:1.5rem; border-bottom:2px solid var(--bg-light); padding-bottom:10px;">${t.highlights_title}</h3>
+             <div class="grid-2" style="gap:1.5rem;">
+                <div>
+                   <div style="font-size:2.5rem; font-weight:800; color:var(--primary); line-height:1;"><span class="stat-counter" data-count-target="95">0</span><span style="font-size:1.5rem;">%</span></div>
+                   <div style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">${t.placement_rate}</div>
+                </div>
+                <div>
+                   <div style="font-size:2.5rem; font-weight:800; color:var(--primary); line-height:1;"><span class="stat-counter" data-count-target="52">0</span><span style="font-size:1.5rem;">LPA</span></div>
+                   <div style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">${t.highest_pkg}</div>
+                </div>
+                <div>
+                   <div style="font-size:2.5rem; font-weight:800; color:var(--primary); line-height:1;"><span class="stat-counter" data-count-target="12.5">0</span><span style="font-size:1.5rem;">LPA</span></div>
+                   <div style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">${t.avg_pkg}</div>
+                </div>
+                <div>
+                   <div style="font-size:2.5rem; font-weight:800; color:var(--primary); line-height:1;"><span class="stat-counter" data-count-target="50">0</span><span style="font-size:1.5rem;">+</span></div>
+                   <div style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">${t.active_mous}</div>
+                </div>
+             </div>
           </div>
        </div>
-    </div>
-    <div style="position:absolute; bottom:30px; left:50%; transform:translateX(-50%); color:white; font-size:2rem; animation: float 2s infinite;">
-       <i class="fa-solid fa-chevron-down"></i>
-    </div>
-  </section>
 
-  <!-- PAGE 2: The WCE Edge (Split Layout: Highlights & Updates) -->
+    </div>
+  </div>
+
+  <!-- SECTION 2: Original Sliding Logos (Restored) -->
+  <div class="logos-slider" style="background: white; border-bottom: 1px solid #eee; padding: 3rem 0; overflow:hidden;">
+    <div class="container text-center mb-3">
+      <h3 style="color:var(--text-muted); font-size: 1rem; text-transform: uppercase; letter-spacing:2px; margin-bottom:1rem;">Top 30+ Global Recruiters Network</h3>
+    </div>
+    <div class="logos-track fade-in" style="width: max-content; animation: slideLogos 40s linear infinite; display:flex; gap:80px; align-items:center;">
+      <!-- Original Set -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Tata_Consultancy_Services_Logo.svg" alt="TCS" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Larsen_%26_Toubro_logo.svg" alt="L&T" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Morgan_Stanley_Logo_1.svg" alt="Morgan Stanley" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="NVIDIA" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Siemens-logo.svg" alt="Siemens" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Accenture.svg" alt="Accenture" style="height:30px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" style="height:45px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Wipro_Primary_Logo_Color_RGB.svg" alt="Wipro" style="height:40px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Cognizant_logo_2022.svg" alt="Cognizant" style="height:30px;">
+      
+      <!-- Duplicate Set -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Tata_Consultancy_Services_Logo.svg" alt="TCS" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Larsen_%26_Toubro_logo.svg" alt="L&T" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Morgan_Stanley_Logo_1.svg" alt="Morgan Stanley" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="NVIDIA" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Siemens-logo.svg" alt="Siemens" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Accenture.svg" alt="Accenture" style="height:30px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" style="height:45px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Wipro_Primary_Logo_Color_RGB.svg" alt="Wipro" style="height:40px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Cognizant_logo_2022.svg" alt="Cognizant" style="height:30px;">
+    </div>
+  </div>
+
+  <!-- SECTION 3: The WCE Edge (Split Layout: Highlights & Updates) -->
   <section id="edge-page" style="background:#fff; padding:6rem 0; border-top:1px solid #eee;">
     <div class="container">
        <div class="grid-2" style="gap:5rem; align-items:start;">
@@ -103,42 +167,12 @@ const HomeView = (lang = 'en') => {
                    <h5 style="font-size:1.1rem; margin:10px 0; color:var(--primary);">Annual Tech-Fiesta 2026: Registration begins for national level hackathon.</h5>
                    <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">Prizes worth ₹5 Lakhs to be won across 10 categories.</p>
                 </div>
-                <!-- Update 4 -->
-                <div class="hover-lift" style="background:white; padding:1.5rem; border-radius:18px; box-shadow:0 10px 20px rgba(0,0,0,0.03); border:1px solid #eee;">
-                   <small style="color:var(--secondary); font-weight:800; text-transform:uppercase; letter-spacing:1px;">Infrastructure • Apr 02, 2026</small>
-                   <h5 style="font-size:1.1rem; margin:10px 0; color:var(--primary);">Waitlist for Hostels released. Please check the notice board for details.</h5>
-                   <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">Fee payment deadline for confirmed seats is Apr 15.</p>
-                </div>
              </div>
              
-             <button class="btn-primary" style="width:100%; margin-top:2rem; padding:1rem; border-radius:15px; background:var(--primary); color:#white; font-weight:bold;">View All Announcements &rarr;</button>
+             <button class="btn-primary" style="width:100%; margin-top:2rem; padding:1rem; border-radius:15px; background:var(--primary); color:white; font-weight:bold;">View All Announcements &rarr;</button>
           </div>
 
        </div>
-    </div>
-  </section>
-
-  <!-- RECRUITER SECTION: Fix Visibility & Professional Layout -->
-  <section style="background: white; border-top: 1px solid #eee; padding: 4rem 0;">
-    <div class="container text-center mb-4">
-      <h3 style="color:var(--primary); font-size:1.5rem; font-weight:800; margin-bottom:1rem;">Top Global Recruiters</h3>
-      <p style="color:var(--text-muted);">Trusted by 500+ global brands for excellence in engineering talent.</p>
-    </div>
-    <div class="logos-slider" style="background: white; overflow:hidden; position:relative;">
-      <div class="logos-track" style="display: flex; gap:80px; align-items:center; animation: slideLogos 40s linear infinite;">
-        <!-- SVGs/High-res Logos -->
-        ${['google','amazon','microsoft','nvidia','apple','goldmansachs','hsbc','ibm','meta','seagate','deloitte','accenture','tata','infosys','salesforce','bosch','siemens','cadence','pubmatic','snowflake'].map(brand => `
-          <div style="flex-shrink:0;">
-             <img src="https://cdn.simpleicons.org/${brand}/${brand === 'google' ? '4285F4' : (brand === 'amazon' ? 'FF9900' : '0A0B5B')}" alt="${brand}" style="height:45px; width:auto; filter: grayscale(0.2) opacity(0.85); transition: 0.3s; cursor: pointer; display:block;" onerror="this.src='https://placehold.co/120x45/0a0b5b/ffffff?text=${brand.toUpperCase()}'" onmouseover="this.style.filter='grayscale(0) opacity(1)'" onmouseout="this.style.filter='grayscale(0.2) opacity(0.85)'">
-          </div>
-        `).join('')}
-        <!-- Duplicate for loop -->
-        ${['google','amazon','microsoft','nvidia','apple','goldmansachs','hsbc','ibm','meta','seagate','deloitte','accenture','tata','infosys','salesforce','bosch','siemens','cadence','pubmatic','snowflake'].map(brand => `
-          <div style="flex-shrink:0;">
-             <img src="https://cdn.simpleicons.org/${brand}/0A0B5B" alt="${brand}" style="height:45px; width:auto; filter: grayscale(0.2) opacity(0.85);" onerror="this.src='https://placehold.co/120x45/0a0b5b/ffffff?text=${brand.toUpperCase()}'">
-          </div>
-        `).join('')}
-      </div>
     </div>
   </section>
   `;
