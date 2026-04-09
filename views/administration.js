@@ -11,7 +11,7 @@ const AdministrationView = () => `
     <div class="glass-effect hover-lift fade-in" style="display:flex; align-items:center; gap:3rem; padding:3rem; border-radius:30px; margin-bottom:4rem; border:1px solid rgba(255,255,255,0.4);">
       <div style="flex:1;">
         <div style="position:relative; display:inline-block;">
-            <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Ajit-Gulabchand-3.jpg" alt="Shri. Ajit Gulabchand" style="width:300px; height:400px; object-fit:cover; border-radius:20px; box-shadow: 20px 20px 0 var(--secondary);">
+            <img src="img/adminstra/ajitGulabchand.png" alt="Shri. Ajit Gulabchand" style="width:300px; height:400px; object-fit:contain; border-radius:20px; background:white; box-shadow: 20px 20px 0 var(--secondary);">
             <div style="position:absolute; bottom:-20px; right:-20px; background:var(--primary); color:white; padding:15px 25px; border-radius:15px; font-weight:bold; box-shadow:0 10px 20px rgba(0,0,0,0.2);">Chairman</div>
         </div>
       </div>
@@ -34,7 +34,7 @@ const AdministrationView = () => `
     <div class="glass-effect hover-lift fade-in" style="display:flex; align-items:center; gap:3rem; padding:3rem; border-radius:30px; margin-bottom:4rem; border:1px solid rgba(255,255,255,0.4); flex-direction:row-reverse;">
       <div style="flex:1;">
         <div style="position:relative; display:inline-block;">
-            <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Director-PKB.jpg" alt="Dr. Surendra Singh Rathod" style="width:300px; height:400px; object-fit:cover; border-radius:20px; box-shadow: -20px 20px 0 var(--primary);">
+            <img src="img/adminstra/director.png" alt="Dr. Surendra Singh Rathod" style="width:300px; height:400px; object-fit:contain; border-radius:20px; background:white; box-shadow: -20px 20px 0 var(--primary);">
             <div style="position:absolute; bottom:-20px; left:-20px; background:var(--secondary); color:var(--primary); padding:15px 25px; border-radius:15px; font-weight:bold; box-shadow:0 10px 20px rgba(0,0,0,0.2);">Director</div>
         </div>
       </div>

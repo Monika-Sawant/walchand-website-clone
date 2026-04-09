@@ -36,7 +36,7 @@ const HomeView = (lang = 'en') => {
                    <div style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">${t.placement_rate}</div>
                 </div>
                 <div>
-                   <div style="font-size:2.5rem; font-weight:800; color:var(--primary); line-height:1;"><span class="stat-counter" data-count-target="52">0</span><span style="font-size:1.5rem;">LPA</span></div>
+                   <div style="font-size:2.5rem; font-weight:800; color:var(--primary); line-height:1;"><span class="stat-counter" data-count-target="25">0</span><span style="font-size:1.5rem;">LPA</span></div>
                    <div style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">${t.highest_pkg}</div>
                 </div>
                 <div>
@@ -54,43 +54,31 @@ const HomeView = (lang = 'en') => {
     </div>
   </div>
 
-  <!-- SECTION 2: Original Sliding Logos (Restored) -->
+  <!-- SECTION 2: Original Sliding Logos (Working ones only) -->
   <div class="logos-slider" style="background: white; border-bottom: 1px solid #eee; padding: 3rem 0; overflow:hidden;">
     <div class="container text-center mb-3">
-      <h3 style="color:var(--text-muted); font-size: 1rem; text-transform: uppercase; letter-spacing:2px; margin-bottom:1rem;">Top 30+ Global Recruiters Network</h3>
+      <h3 style="color:var(--text-muted); font-size: 1rem; text-transform: uppercase; letter-spacing:2px; margin-bottom:1rem;">Top Global Recruiters Network</h3>
     </div>
     <div class="logos-track fade-in" style="width: max-content; animation: slideLogos 40s linear infinite; display:flex; gap:80px; align-items:center;">
       <!-- Original Set -->
       <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" style="height:35px;">
       <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" style="height:35px;">
       <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Tata_Consultancy_Services_Logo.svg" alt="TCS" style="height:35px;">
       <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Larsen_%26_Toubro_logo.svg" alt="L&T" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Morgan_Stanley_Logo_1.svg" alt="Morgan Stanley" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="NVIDIA" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Siemens-logo.svg" alt="Siemens" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Accenture.svg" alt="Accenture" style="height:30px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" style="height:45px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Wipro_Primary_Logo_Color_RGB.svg" alt="Wipro" style="height:40px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Cognizant_logo_2022.svg" alt="Cognizant" style="height:30px;">
-      
-      <!-- Duplicate Set -->
       <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" style="height:35px;">
       <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" style="height:35px;">
       <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Tata_Consultancy_Services_Logo.svg" alt="TCS" style="height:35px;">
       <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Larsen_%26_Toubro_logo.svg" alt="L&T" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Morgan_Stanley_Logo_1.svg" alt="Morgan Stanley" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="NVIDIA" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Siemens-logo.svg" alt="Siemens" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco" style="height:35px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Accenture.svg" alt="Accenture" style="height:30px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" style="height:45px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Wipro_Primary_Logo_Color_RGB.svg" alt="Wipro" style="height:40px;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Cognizant_logo_2022.svg" alt="Cognizant" style="height:30px;">
+
+      <!-- Duplicate Set for endless scroll -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" style="height:35px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" style="height:35px;">
     </div>
   </div>
 
@@ -591,6 +579,14 @@ LostFoundView.init = () => {
 // --- views/history.js ---
 const HistoryView = () => `
   <div class="container section-py">
+    <!-- Video Section -->
+    <div class="fade-in" style="margin-bottom: 4rem; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.15);">
+      <video width="100%" autoplay loop muted controls style="display: block;">
+        <source src="wce_campus.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
     <div class="text-center mb-5 fade-in">
         <h2 style="font-size: 4.5rem; font-weight: 900; background: linear-gradient(135deg, #0a0b5b, #ffb800); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing:-2px;">The WCE Legacy</h2>
         <p style="font-size: 1.4rem; color: var(--text-muted); max-width: 850px; margin: 1.5rem auto; line-height:1.8;">
@@ -612,7 +608,7 @@ const HistoryView = () => `
                 <span class="year-badge">1947</span>
                 <h3>The Inception</h3>
                 <p>Founded by Dhondumama Sathe as "New Engineering College" in the historic year of Indian Independence. Starting with Civil Engineering, it laid the foundation for technical prowess in Maharashtra.</p>
-                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Main-Building.jpg" style="width:100%; height:180px; object-fit:cover; border-radius:15px; margin-top:1.5rem;">
+
             </div>
             <div class="timeline-dot"></div>
         </div>
@@ -624,7 +620,7 @@ const HistoryView = () => `
                 <span class="year-badge" style="background:var(--secondary);">1955</span>
                 <h3>Walchand Hirachand Legacy</h3>
                 <p>Renamed to "Walchand College of Engineering" in honor of the industrial pioneer Seth Walchand Hirachand. This marked the beginning of a deep industry-academia synergy that defines us today.</p>
-                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Diploma-Wing.jpg" style="width:100%; height:180px; object-fit:cover; border-radius:15px; margin-top:1.5rem;">
+
             </div>
         </div>
 
@@ -1123,7 +1119,7 @@ const OfficialsView = () => `
   </div>
 `;
 
-OfficialsView.init = () => {};
+OfficialsView.init = () => { };
 
 
 
@@ -1368,7 +1364,7 @@ const AdministrationView = () => `
     <div class="glass-effect hover-lift fade-in" style="display:flex; align-items:center; gap:3rem; padding:3rem; border-radius:30px; margin-bottom:4rem; border:1px solid rgba(255,255,255,0.4);">
       <div style="flex:1;">
         <div style="position:relative; display:inline-block;">
-            <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Ajit-Gulabchand-3.jpg" alt="Shri. Ajit Gulabchand" style="width:300px; height:400px; object-fit:cover; border-radius:20px; box-shadow: 20px 20px 0 var(--secondary);">
+            <img src="img/adminstra/ajitGulabchand.png" alt="Shri. Ajit Gulabchand" style="width:300px; height:400px; object-fit:contain; border-radius:20px; background:white; box-shadow: 20px 20px 0 var(--secondary);">
             <div style="position:absolute; bottom:-20px; right:-20px; background:var(--primary); color:white; padding:15px 25px; border-radius:15px; font-weight:bold; box-shadow:0 10px 20px rgba(0,0,0,0.2);">Chairman</div>
         </div>
       </div>
@@ -1391,7 +1387,7 @@ const AdministrationView = () => `
     <div class="glass-effect hover-lift fade-in" style="display:flex; align-items:center; gap:3rem; padding:3rem; border-radius:30px; margin-bottom:4rem; border:1px solid rgba(255,255,255,0.4); flex-direction:row-reverse;">
       <div style="flex:1;">
         <div style="position:relative; display:inline-block;">
-            <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Director-PKB.jpg" alt="Dr. Surendra Singh Rathod" style="width:300px; height:400px; object-fit:cover; border-radius:20px; box-shadow: -20px 20px 0 var(--primary);">
+            <img src="img/adminstra/director.png" alt="Dr. Surendra Singh Rathod" style="width:300px; height:400px; object-fit:contain; border-radius:20px; background:white; box-shadow: -20px 20px 0 var(--primary);">
             <div style="position:absolute; bottom:-20px; left:-20px; background:var(--secondary); color:var(--primary); padding:15px 25px; border-radius:15px; font-weight:bold; box-shadow:0 10px 20px rgba(0,0,0,0.2);">Director</div>
         </div>
       </div>

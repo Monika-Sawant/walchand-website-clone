@@ -102,6 +102,6 @@ const OfficialsView = () => `
   </div>
 `;
 
-OfficialsView.init = () => {};
+OfficialsView.init = () => { };
 
 export default OfficialsView;

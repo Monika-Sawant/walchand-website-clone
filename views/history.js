@@ -1,5 +1,13 @@
 const HistoryView = () => `
   <div class="container section-py">
+    <!-- Video Section -->
+    <div class="fade-in" style="margin-bottom: 4rem; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.15);">
+      <video width="100%" autoplay loop muted controls style="display: block;">
+        <source src="wce_campus.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
     <div class="text-center mb-5 fade-in">
         <h2 style="font-size: 4.5rem; font-weight: 900; background: linear-gradient(135deg, #0a0b5b, #ffb800); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing:-2px;">The WCE Legacy</h2>
         <p style="font-size: 1.4rem; color: var(--text-muted); max-width: 850px; margin: 1.5rem auto; line-height:1.8;">
@@ -21,7 +29,7 @@ const HistoryView = () => `
                 <span class="year-badge">1947</span>
                 <h3>The Inception</h3>
                 <p>Founded by Dhondumama Sathe as "New Engineering College" in the historic year of Indian Independence. Starting with Civil Engineering, it laid the foundation for technical prowess in Maharashtra.</p>
-                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Main-Building.jpg" style="width:100%; height:180px; object-fit:cover; border-radius:15px; margin-top:1.5rem;">
+
             </div>
             <div class="timeline-dot"></div>
         </div>
@@ -33,7 +41,7 @@ const HistoryView = () => `
                 <span class="year-badge" style="background:var(--secondary);">1955</span>
                 <h3>Walchand Hirachand Legacy</h3>
                 <p>Renamed to "Walchand College of Engineering" in honor of the industrial pioneer Seth Walchand Hirachand. This marked the beginning of a deep industry-academia synergy that defines us today.</p>
-                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Diploma-Wing.jpg" style="width:100%; height:180px; object-fit:cover; border-radius:15px; margin-top:1.5rem;">
+
             </div>
         </div>
 
