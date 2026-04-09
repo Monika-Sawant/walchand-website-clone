@@ -7,30 +7,7 @@ const SportsView = () => `
         </p>
     </div>
 
-    <!-- Sports Infrastructure Grid -->
-    <div class="grid-3 mb-5">
-        <div class="hover-lift glass-effect" style="border-radius:25px; overflow:hidden;">
-            <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Playground-WCE.jpg?auto=format,compress&q=70" loading="lazy" style="width:100%; height:250px; object-fit:cover;">
-            <div style="padding:1.5rem;">
-                <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:0.75rem;">Main Playground</h3>
-                <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">A massive open ground for Cricket, Football, and Athletics with standard dimensions.</p>
-            </div>
-        </div>
-        <div class="hover-lift glass-effect" style="border-radius:25px; overflow:hidden;">
-            <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Gymkhana-Building.jpg?auto=format,compress&q=70" loading="lazy" style="width:100%; height:250px; object-fit:cover;">
-            <div style="padding:1.5rem;">
-                <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:0.75rem;">Indoor Gymkhana</h3>
-                <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">Equipped with Table Tennis, Badminton courts, and modern gym facilities for students.</p>
-            </div>
-        </div>
-        <div class="hover-lift glass-effect" style="border-radius:25px; overflow:hidden;">
-            <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/BasketBall-Court.jpg?auto=format,compress&q=70" loading="lazy" style="width:100%; height:250px; object-fit:cover;">
-            <div style="padding:1.5rem;">
-                <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:0.75rem;">Basketball Court</h3>
-                <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">Advanced flood-lit court for evening practices and inter-collegiate tournaments.</p>
-            </div>
-        </div>
-    </div>
+    <!-- Sports Infrastructure Removed as Requested -->
 
     <!-- Official Website Integration Callout -->
     <div style="background:var(--primary); color:white; padding:4rem; border-radius:30px; display:flex; align-items:center; gap:3rem; margin-bottom:5rem;">

@@ -20,10 +20,9 @@ const AcademicsView = () => `
 
     <div class="grid-3">
         ${academicsData.map(dept => `
-            <a href="${dept.link}" target="_blank" class="hover-lift glass-effect" style="display:block; border-radius:25px; overflow:hidden; border:1px solid rgba(0,0,0,0.05); text-decoration:none;">
-                <div style="height:220px; overflow:hidden; position:relative;">
-                    <img src="${dept.img}?auto=format,compress&w=600&q=70" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=400'" style="width:100%; height:100%; object-fit:cover;">
-                    <span style="position:absolute; bottom:15px; left:15px; background:var(--secondary); color:var(--primary); padding:5px 15px; border-radius:10px; font-weight:bold; font-size:0.8rem;">Estd: ${dept.est}</span>
+            <a href="${dept.link}" target="_blank" class="hover-lift glass-effect" style="display:block; border-radius:15px; overflow:hidden; border:1px solid rgba(0,0,0,0.05); text-decoration:none; background:white;">
+                <div style="background:var(--bg-light); padding:1rem 1.5rem; border-bottom:1px solid rgba(0,0,0,0.05);">
+                    <span style="background:var(--secondary); color:var(--primary); padding:5px 15px; border-radius:10px; font-weight:bold; font-size:0.8rem; display:inline-block;">Estd: ${dept.est}</span>
                 </div>
                 <div style="padding:1.5rem;">
                     <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:0.75rem;">${dept.name}</h3>

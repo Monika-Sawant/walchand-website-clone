@@ -1,15 +1,17 @@
 const clubData = [
-  { id: "codechef", name: "CodeChef WCE", type: "Technical", icon: "https://upload.wikimedia.org/wikipedia/en/thumb/7/7b/Codechef_logo.svg/1200px-Codechef_logo.svg.png", desc: "Building competitive programming culture.", link: "https://codechef-wce-chapter.vercel.app/" },
-  { id: "wlug", name: "WLUG", type: "Technical", icon: "https://www.wcewlug.org/favicon.ico", desc: "Walchand Linux Users Group - Spreading Open Source.", link: "https://www.wcewlug.org/" },
-  { id: "acses", name: "ACSES", type: "Technical", icon: "https://wceacses.in/favicon.ico", desc: "Association of Computer Science & Engg Students.", link: "https://wceacses.in/" },
-  { id: "softa", name: "SOFTA", type: "Technical", icon: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=100", desc: "Students' Organization For Technical Activities.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
-  { id: "mesa", name: "MESA", type: "Technical", icon: "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&q=80&w=100", desc: "Mechanical Engineering Students Association.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
-  { id: "eesa", name: "EESA", type: "Technical", icon: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=100", desc: "Electrical Engineering Students Association.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
-  { id: "elesa", name: "ELESA", type: "Technical", icon: "https://www.wceelesa.org.in/favicon.ico", desc: "Electronics Engineering Student Association.", link: "https://www.wceelesa.org.in/" },
-  { id: "pace", name: "PACE", type: "Technical", icon: "https://wcepace.org.in/static/media/Logo_pace.e3e236353d25b15ce808.png", desc: "Professional Association of Civil Engineers.", link: "https://wcepace.org.in/" },
-  { id: "artcircle", name: "Art Circle", type: "Cultural", icon: "https://www.wceartcircle.in/static/media/ac_logo.6e300185e4ea759fa308.png", desc: "The soul of WCE creativity and cultural heritage.", link: "https://www.wceartcircle.in/" },
-  { id: "rotaract", name: "Rotaract WCE", type: "Social", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Rotaract_logo.svg/1200px-Rotaract_logo.svg.png", desc: "Dedicated to social service and outreach.", link: "https://www.rotaractwce.org/" },
-  { id: "nss", name: "NSS WCE", type: "Social", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Logo_of_the_National_Service_Scheme.svg/1200px-Logo_of_the_National_Service_Scheme.svg.png", desc: "National Service Scheme - Not Me, But You.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" }
+  { id: "codechef", name: "CodeChef WCE", type: "Technical", icon: "img/clubs/codechef.png", desc: "Building competitive programming culture and hosting contests.", link: "https://codechef-wce-chapter.vercel.app/" },
+  { id: "acm", name: "ACM Chapter", type: "Technical", icon: "img/clubs/acm.png", desc: "World's largest computing society, advancing computing as a science and profession.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "wlug", name: "WLUG", type: "Technical", icon: "https://www.wcewlug.org/favicon.ico", desc: "Walchand Linux Users Group - Spreading Open Source culture.", link: "https://www.wcewlug.org/" },
+  { id: "acses", name: "ACSES", type: "Technical", icon: "img/clubs/acses.png", desc: "Association of Computer Science & Engineering Students.", link: "https://wceacses.in/" },
+  { id: "softa", name: "SOFTA", type: "Technical", icon: "img/clubs/softa.png", desc: "Students' Organization For Technical Activities (IT Dept).", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "mesa", name: "MESA", type: "Technical", icon: "img/clubs/mesa.png", desc: "Mechanical Engineering Students Association.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "eesa", name: "EESA", type: "Technical", icon: "img/clubs/eesa.png", desc: "Electrical Engineering Students Association.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "elesa", name: "ELESA", type: "Technical", icon: "img/clubs/elesa.png", desc: "Electronics Engineering Student Association.", link: "https://www.wceelesa.org.in/" },
+  { id: "pace", name: "PACE", type: "Technical", icon: "img/clubs/pace.png", desc: "Professional Association of Civil Engineers.", link: "https://wcepace.org.in/" },
+  { id: "tedx", name: "TEDxWCE", type: "Strategy", icon: "img/clubs/tedx.png", desc: "Ideas worth spreading - Bringing global perspectives to Sangli.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "artcircle", name: "Art Circle", type: "Cultural", icon: "img/clubs/art.png", desc: "The soul of WCE creativity and cultural heritage.", link: "https://www.wceartcircle.in/" },
+  { id: "rotaract", name: "Rotaract WCE", type: "Social", icon: "img/clubs/rotaract.png", desc: "Dedicated to social service, leadership, and outreach.", link: "https://www.rotaractwce.org/" },
+  { id: "nss", name: "NSS WCE", type: "Social", icon: "img/clubs/nss.png", desc: "National Service Scheme - Not Me, But You.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" }
 ];
 
 const ClubsView = () => `
@@ -38,8 +40,8 @@ const ClubsView = () => `
     <div id="clubs-grid" class="grid-3 fade-in" style="animation-delay: 0.2s;">
       ${clubData.map(c => `
         <a href="${c.link}" target="_blank" class="club-card hover-lift" data-type="${c.type}" style="text-decoration:none; display:flex; flex-direction:column; align-items:center; background: white; border-radius: 16px; padding: 2.5rem 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align:center; cursor:pointer; position:relative; overflow:hidden; border-top: 4px solid var(--primary);">
-          <div style="height: 80px; margin-bottom: 1.5rem; display:flex; align-items:center; justify-content:center;">
-             <img src="${c.icon}" style="max-height:100%; max-width:150px; object-fit:contain;" onerror="this.outerHTML='<div style=\\'font-size:3rem;\\'>✨</div>'">
+          <div style="height: 100px; margin-bottom: 1.5rem; display:flex; align-items:center; justify-content:center;">
+             <img src="${c.icon}" style="max-height:100%; max-width:180px; object-fit:contain;" onerror="this.src='https://via.placeholder.com/150?text=${c.name.split(' ')[0]}'">
           </div>
           <h3 style="margin-bottom: 0.5rem; color:var(--primary); font-size:1.3rem;">${c.name}</h3>
           <span style="display:inline-block; font-size:0.8rem; background:var(--bg-light); color:var(--text-muted); padding:4px 12px; border-radius:20px; margin-bottom:1rem; font-weight:bold;">${c.type}</span>

@@ -1,22 +1,18 @@
 const alumniData = [
   { 
-      name: "Leena Nair", batch: "1991", role: "Global CEO - Chanel", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200", 
+      name: "Leena Nair", batch: "1991", role: "Global CEO - Chanel", img: "img/alumni/LeenaN.png", 
       desc: "A global business leader, Leena Nair is a distinguished alumnus of Walchand College of Engineering. She is the chief executive officer (CEO) of Chanel. Nair previously was the CHRO of Unilever and member of the Unilever leadership executive. Under her leadership, Unilever was named the number one FMCG graduate employer of choice in 54 countries. She is a globally recognized advocate for human-centered workplaces."
   },
   { 
-      name: "Abhijeet Pawar", batch: "1994", role: "MD - Sakal Media Group & APG", img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=200", 
+      name: "Abhijeet Pawar", batch: "1994", role: "MD - Sakal Media Group & APG", img: "img/alumni/ABpawar.png", 
       desc: "Abhijit Pawar is the Chairman of AP Globale (APG) and Managing Director of Sakal Media Group as well as the Founder and Chairman of Delivering Change Foundation (DCF). He famously launched Agrowon, the first ever daily devoted to Agriculture in 2005 (a massive 16-page tabloid in Marathi)."
   },
   { 
-      name: "Suumit Shah", batch: "New Age", role: "Founder & CEO, Dukaan", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=200", 
+      name: "Suumit Shah", batch: "New Age", role: "Founder & CEO, Dukaan", img: "img/alumni/SuumitS.png", 
       desc: "Suumit Shah is the founder and CEO of Dukaan, a DIY platform that helps merchants and retailers set up their own e-commerce stores. Launched in June 2020 with Subhash Choudhary (CTO), the platform revolutionized merchant spaces. An engineer turned product designer, he previously led initiatives at McDonald's, Cred, Housing.com, TinyOwl, Risemetric, and Rankz."
   },
   { 
-      name: "P. A. Kulkarni", batch: "1958", role: "Former Principal, WCE", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200", 
-      desc: "A renowned educator and administrator, P. A. Kulkarni served as the Principal of Walchand College of Engineering. His absolute leadership and vision played a crucial role in shaping the institution’s early growth and infrastructural development."
-  },
-  { 
-      name: "Late Subhash Awale", batch: "1971", role: "First VC of BATU", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200", 
+      name: "Late Subhash Awale", batch: "1971", role: "First VC of BATU", img: "img/alumni/subhashA.png", 
       desc: "A dedicated educationist, Late Subhash Awale made highly significant contributions to the field of education. He founded 3 IITs, played an instrumental role in the formation of AICTE, and was the First Vice Chancellor of BATU."
   },
   { 
@@ -24,16 +20,20 @@ const alumniData = [
       desc: "An infrastructure and real estate titan. A successful entrepreneur and builder, Late Ramkumar Rathi was the founder of Rathi Behre Builders. His contributions to the construction industry and commitment to quality continue to inspire young engineers."
   },
   { 
-      name: "Alhad Apte", batch: "1971", role: "Former Chief of NTRO", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200", 
+      name: "Alhad Apte", batch: "1971", role: "Former Chief of NTRO", img: "img/alumni/alhadA.png", 
       desc: "A seasoned technocrat, Alhad Apte has made massive contributions to the field of technology and innovation. He served as the Outstanding Scientist BARC, Former Chairman NTRO at BARC, and Advisor to the PM, heavily shaping the country's technology landscape."
   },
   { 
-      name: "Sadanand Joshi", batch: "1972", role: "Founder - Joshi Technologies", img: "https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&q=80&w=200", 
+      name: "Sadanand Joshi", batch: "1972", role: "Founder - Joshi Technologies", img: "img/alumni/SadanandJ.png", 
       desc: "A successful entrepreneur and technologist, Sadanand Joshi is a key figure in the global petrochemicals industry. His innovative approach to energy technology and business has inspired countless young entrepreneurs."
   },
   { 
-      name: "Pradeep Marathe", batch: "1978", role: "Founder - Cottonking", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=200", 
+      name: "Pradeep Marathe", batch: "1978", role: "Founder - Cottonking", img: "img/alumni/PradipM.png", 
       desc: "A renowned entrepreneur and industry leader, Pradeep Marathe is the man behind the brand Cottonking in Garments. His stellar contributions to the textile industry and commitment to innovation and quality continue to set benchmarks."
+  },
+  { 
+      name: "Bhaskar Sawant", batch: "1990", role: "Senior IAS Officer", img: "img/alumni/BhaskarS.png", 
+      desc: "A distinguished civil servant and thought leader, Bhaskar Sawant has served in various pivotal administrative roles across India. His contributions to public policy and governance have set high standards for excellence in civil services."
   }
 ];
 

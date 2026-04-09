@@ -218,23 +218,19 @@ HomeView.init = () => {
 // --- views/alumni.js ---
 const alumniData = [
   { 
-      name: "Leena Nair", batch: "1991", role: "Global CEO - Chanel", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200", 
+      name: "Leena Nair", batch: "1991", role: "Global CEO - Chanel", img: "img/alumni/LeenaN.png", 
       desc: "A global business leader, Leena Nair is a distinguished alumnus of Walchand College of Engineering. She is the chief executive officer (CEO) of Chanel. Nair previously was the CHRO of Unilever and member of the Unilever leadership executive. Under her leadership, Unilever was named the number one FMCG graduate employer of choice in 54 countries. She is a globally recognized advocate for human-centered workplaces."
   },
   { 
-      name: "Abhijeet Pawar", batch: "1994", role: "MD - Sakal Media Group & APG", img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=200", 
+      name: "Abhijeet Pawar", batch: "1994", role: "MD - Sakal Media Group & APG", img: "img/alumni/ABpawar.png", 
       desc: "Abhijit Pawar is the Chairman of AP Globale (APG) and Managing Director of Sakal Media Group as well as the Founder and Chairman of Delivering Change Foundation (DCF). He famously launched Agrowon, the first ever daily devoted to Agriculture in 2005 (a massive 16-page tabloid in Marathi)."
   },
   { 
-      name: "Suumit Shah", batch: "New Age", role: "Founder & CEO, Dukaan", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=200", 
+      name: "Suumit Shah", batch: "New Age", role: "Founder & CEO, Dukaan", img: "img/alumni/SuumitS.png", 
       desc: "Suumit Shah is the founder and CEO of Dukaan, a DIY platform that helps merchants and retailers set up their own e-commerce stores. Launched in June 2020 with Subhash Choudhary (CTO), the platform revolutionized merchant spaces. An engineer turned product designer, he previously led initiatives at McDonald's, Cred, Housing.com, TinyOwl, Risemetric, and Rankz."
   },
   { 
-      name: "P. A. Kulkarni", batch: "1958", role: "Former Principal, WCE", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200", 
-      desc: "A renowned educator and administrator, P. A. Kulkarni served as the Principal of Walchand College of Engineering. His absolute leadership and vision played a crucial role in shaping the institution’s early growth and infrastructural development."
-  },
-  { 
-      name: "Late Subhash Awale", batch: "1971", role: "First VC of BATU", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200", 
+      name: "Late Subhash Awale", batch: "1971", role: "First VC of BATU", img: "img/alumni/subhashA.png", 
       desc: "A dedicated educationist, Late Subhash Awale made highly significant contributions to the field of education. He founded 3 IITs, played an instrumental role in the formation of AICTE, and was the First Vice Chancellor of BATU."
   },
   { 
@@ -242,16 +238,20 @@ const alumniData = [
       desc: "An infrastructure and real estate titan. A successful entrepreneur and builder, Late Ramkumar Rathi was the founder of Rathi Behre Builders. His contributions to the construction industry and commitment to quality continue to inspire young engineers."
   },
   { 
-      name: "Alhad Apte", batch: "1971", role: "Former Chief of NTRO", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200", 
+      name: "Alhad Apte", batch: "1971", role: "Former Chief of NTRO", img: "img/alumni/alhadA.png", 
       desc: "A seasoned technocrat, Alhad Apte has made massive contributions to the field of technology and innovation. He served as the Outstanding Scientist BARC, Former Chairman NTRO at BARC, and Advisor to the PM, heavily shaping the country's technology landscape."
   },
   { 
-      name: "Sadanand Joshi", batch: "1972", role: "Founder - Joshi Technologies", img: "https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&q=80&w=200", 
+      name: "Sadanand Joshi", batch: "1972", role: "Founder - Joshi Technologies", img: "img/alumni/SadanandJ.png", 
       desc: "A successful entrepreneur and technologist, Sadanand Joshi is a key figure in the global petrochemicals industry. His innovative approach to energy technology and business has inspired countless young entrepreneurs."
   },
   { 
-      name: "Pradeep Marathe", batch: "1978", role: "Founder - Cottonking", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=200", 
+      name: "Pradeep Marathe", batch: "1978", role: "Founder - Cottonking", img: "img/alumni/PradipM.png", 
       desc: "A renowned entrepreneur and industry leader, Pradeep Marathe is the man behind the brand Cottonking in Garments. His stellar contributions to the textile industry and commitment to innovation and quality continue to set benchmarks."
+  },
+  { 
+      name: "Bhaskar Sawant", batch: "1990", role: "Senior IAS Officer", img: "img/alumni/BhaskarS.png", 
+      desc: "A distinguished civil servant and thought leader, Bhaskar Sawant has served in various pivotal administrative roles across India. His contributions to public policy and governance have set high standards for excellence in civil services."
   }
 ];
 
@@ -307,17 +307,19 @@ AlumniView.init = () => {};
 
 // --- views/clubs.js ---
 const clubData = [
-  { id: "codechef", name: "CodeChef WCE", type: "Technical", icon: "https://upload.wikimedia.org/wikipedia/en/thumb/7/7b/Codechef_logo.svg/1200px-Codechef_logo.svg.png", desc: "Building competitive programming culture.", link: "https://codechef-wce-chapter.vercel.app/" },
-  { id: "wlug", name: "WLUG", type: "Technical", icon: "https://www.wcewlug.org/favicon.ico", desc: "Walchand Linux Users Group - Spreading Open Source.", link: "https://www.wcewlug.org/" },
-  { id: "acses", name: "ACSES", type: "Technical", icon: "https://wceacses.in/favicon.ico", desc: "Association of Computer Science & Engg Students.", link: "https://wceacses.in/" },
-  { id: "softa", name: "SOFTA", type: "Technical", icon: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=100", desc: "Students' Organization For Technical Activities.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
-  { id: "mesa", name: "MESA", type: "Technical", icon: "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&q=80&w=100", desc: "Mechanical Engineering Students Association.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
-  { id: "eesa", name: "EESA", type: "Technical", icon: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=100", desc: "Electrical Engineering Students Association.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
-  { id: "elesa", name: "ELESA", type: "Technical", icon: "https://www.wceelesa.org.in/favicon.ico", desc: "Electronics Engineering Student Association.", link: "https://www.wceelesa.org.in/" },
-  { id: "pace", name: "PACE", type: "Technical", icon: "https://wcepace.org.in/static/media/Logo_pace.e3e236353d25b15ce808.png", desc: "Professional Association of Civil Engineers.", link: "https://wcepace.org.in/" },
-  { id: "artcircle", name: "Art Circle", type: "Cultural", icon: "https://www.wceartcircle.in/static/media/ac_logo.6e300185e4ea759fa308.png", desc: "The soul of WCE creativity and cultural heritage.", link: "https://www.wceartcircle.in/" },
-  { id: "rotaract", name: "Rotaract WCE", type: "Social", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Rotaract_logo.svg/1200px-Rotaract_logo.svg.png", desc: "Dedicated to social service and outreach.", link: "https://www.rotaractwce.org/" },
-  { id: "nss", name: "NSS WCE", type: "Social", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Logo_of_the_National_Service_Scheme.svg/1200px-Logo_of_the_National_Service_Scheme.svg.png", desc: "National Service Scheme - Not Me, But You.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" }
+  { id: "codechef", name: "CodeChef WCE", type: "Technical", icon: "img/clubs/codechef.png", desc: "Building competitive programming culture and hosting contests.", link: "https://codechef-wce-chapter.vercel.app/" },
+  { id: "acm", name: "ACM Chapter", type: "Technical", icon: "img/clubs/acm.png", desc: "World's largest computing society, advancing computing as a science and profession.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "wlug", name: "WLUG", type: "Technical", icon: "https://www.wcewlug.org/favicon.ico", desc: "Walchand Linux Users Group - Spreading Open Source culture.", link: "https://www.wcewlug.org/" },
+  { id: "acses", name: "ACSES", type: "Technical", icon: "img/clubs/acses.png", desc: "Association of Computer Science & Engineering Students.", link: "https://wceacses.in/" },
+  { id: "softa", name: "SOFTA", type: "Technical", icon: "img/clubs/softa.png", desc: "Students' Organization For Technical Activities (IT Dept).", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "mesa", name: "MESA", type: "Technical", icon: "img/clubs/mesa.png", desc: "Mechanical Engineering Students Association.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "eesa", name: "EESA", type: "Technical", icon: "img/clubs/eesa.png", desc: "Electrical Engineering Students Association.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "elesa", name: "ELESA", type: "Technical", icon: "img/clubs/elesa.png", desc: "Electronics Engineering Student Association.", link: "https://www.wceelesa.org.in/" },
+  { id: "pace", name: "PACE", type: "Technical", icon: "img/clubs/pace.png", desc: "Professional Association of Civil Engineers.", link: "https://wcepace.org.in/" },
+  { id: "tedx", name: "TEDxWCE", type: "Strategy", icon: "img/clubs/tedx.png", desc: "Ideas worth spreading - Bringing global perspectives to Sangli.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "artcircle", name: "Art Circle", type: "Cultural", icon: "img/clubs/art.png", desc: "The soul of WCE creativity and cultural heritage.", link: "https://www.wceartcircle.in/" },
+  { id: "rotaract", name: "Rotaract WCE", type: "Social", icon: "img/clubs/rotaract.png", desc: "Dedicated to social service, leadership, and outreach.", link: "https://www.rotaractwce.org/" },
+  { id: "nss", name: "NSS WCE", type: "Social", icon: "img/clubs/nss.png", desc: "National Service Scheme - Not Me, But You.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" }
 ];
 
 const ClubsView = () => `
@@ -346,8 +348,8 @@ const ClubsView = () => `
     <div id="clubs-grid" class="grid-3 fade-in" style="animation-delay: 0.2s;">
       ${clubData.map(c => `
         <a href="${c.link}" target="_blank" class="club-card hover-lift" data-type="${c.type}" style="text-decoration:none; display:flex; flex-direction:column; align-items:center; background: white; border-radius: 16px; padding: 2.5rem 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align:center; cursor:pointer; position:relative; overflow:hidden; border-top: 4px solid var(--primary);">
-          <div style="height: 80px; margin-bottom: 1.5rem; display:flex; align-items:center; justify-content:center;">
-             <img src="${c.icon}" style="max-height:100%; max-width:150px; object-fit:contain;" onerror="this.outerHTML='<div style=\\'font-size:3rem;\\'>✨</div>'">
+          <div style="height: 100px; margin-bottom: 1.5rem; display:flex; align-items:center; justify-content:center;">
+             <img src="${c.icon}" style="max-height:100%; max-width:180px; object-fit:contain;" onerror="this.src='https://via.placeholder.com/150?text=${c.name.split(' ')[0]}'">
           </div>
           <h3 style="margin-bottom: 0.5rem; color:var(--primary); font-size:1.3rem;">${c.name}</h3>
           <span style="display:inline-block; font-size:0.8rem; background:var(--bg-light); color:var(--text-muted); padding:4px 12px; border-radius:20px; margin-bottom:1rem; font-weight:bold;">${c.type}</span>
@@ -708,10 +710,9 @@ const AcademicsView = () => `
 
     <div class="grid-3">
         ${academicsData.map(dept => `
-            <a href="${dept.link}" target="_blank" class="hover-lift glass-effect" style="display:block; border-radius:25px; overflow:hidden; border:1px solid rgba(0,0,0,0.05); text-decoration:none;">
-                <div style="height:220px; overflow:hidden; position:relative;">
-                    <img src="${dept.img}?auto=format,compress&w=600&q=70" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=400'" style="width:100%; height:100%; object-fit:cover;">
-                    <span style="position:absolute; bottom:15px; left:15px; background:var(--secondary); color:var(--primary); padding:5px 15px; border-radius:10px; font-weight:bold; font-size:0.8rem;">Estd: ${dept.est}</span>
+            <a href="${dept.link}" target="_blank" class="hover-lift glass-effect" style="display:block; border-radius:15px; overflow:hidden; border:1px solid rgba(0,0,0,0.05); text-decoration:none; background:white;">
+                <div style="background:var(--bg-light); padding:1rem 1.5rem; border-bottom:1px solid rgba(0,0,0,0.05);">
+                    <span style="background:var(--secondary); color:var(--primary); padding:5px 15px; border-radius:10px; font-weight:bold; font-size:0.8rem; display:inline-block;">Estd: ${dept.est}</span>
                 </div>
                 <div style="padding:1.5rem;">
                     <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:0.75rem;">${dept.name}</h3>
@@ -1137,30 +1138,7 @@ const SportsView = () => `
         </p>
     </div>
 
-    <!-- Sports Infrastructure Grid -->
-    <div class="grid-3 mb-5">
-        <div class="hover-lift glass-effect" style="border-radius:25px; overflow:hidden;">
-            <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Playground-WCE.jpg?auto=format,compress&q=70" loading="lazy" style="width:100%; height:250px; object-fit:cover;">
-            <div style="padding:1.5rem;">
-                <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:0.75rem;">Main Playground</h3>
-                <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">A massive open ground for Cricket, Football, and Athletics with standard dimensions.</p>
-            </div>
-        </div>
-        <div class="hover-lift glass-effect" style="border-radius:25px; overflow:hidden;">
-            <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Gymkhana-Building.jpg?auto=format,compress&q=70" loading="lazy" style="width:100%; height:250px; object-fit:cover;">
-            <div style="padding:1.5rem;">
-                <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:0.75rem;">Indoor Gymkhana</h3>
-                <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">Equipped with Table Tennis, Badminton courts, and modern gym facilities for students.</p>
-            </div>
-        </div>
-        <div class="hover-lift glass-effect" style="border-radius:25px; overflow:hidden;">
-            <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/BasketBall-Court.jpg?auto=format,compress&q=70" loading="lazy" style="width:100%; height:250px; object-fit:cover;">
-            <div style="padding:1.5rem;">
-                <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:0.75rem;">Basketball Court</h3>
-                <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">Advanced flood-lit court for evening practices and inter-collegiate tournaments.</p>
-            </div>
-        </div>
-    </div>
+    <!-- Sports Infrastructure Removed as Requested -->
 
     <!-- Official Website Integration Callout -->
     <div style="background:var(--primary); color:white; padding:4rem; border-radius:30px; display:flex; align-items:center; gap:3rem; margin-bottom:5rem;">
