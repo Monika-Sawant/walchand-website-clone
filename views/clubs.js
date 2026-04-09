@@ -1,14 +1,15 @@
 const clubData = [
-  { id: "codechef", name: "CodeChef WCE Chapter", type: "Technical", icon: "https://upload.wikimedia.org/wikipedia/en/thumb/7/7b/Codechef_logo.svg/1200px-Codechef_logo.svg.png", desc: "Building competitive programming culture.", link: "https://codechef-wce-chapter.vercel.app/" },
-  { id: "acm", name: "WCE ACM Student Chapter", type: "Technical", icon: "https://upload.wikimedia.org/wikipedia/commons/1/1d/ACM_logo.svg", desc: "Global association for computing machinery.", link: "https://wce.acm.org/" },
-  { id: "wlug", name: "Walchand Linux Users Group", type: "Technical", icon: "https://www.wcewlug.org/favicon.ico", desc: "Spreading the ideology of Open Source.", link: "https://www.wcewlug.org/" },
+  { id: "codechef", name: "CodeChef WCE", type: "Technical", icon: "https://upload.wikimedia.org/wikipedia/en/thumb/7/7b/Codechef_logo.svg/1200px-Codechef_logo.svg.png", desc: "Building competitive programming culture.", link: "https://codechef-wce-chapter.vercel.app/" },
+  { id: "wlug", name: "WLUG", type: "Technical", icon: "https://www.wcewlug.org/favicon.ico", desc: "Walchand Linux Users Group - Spreading Open Source.", link: "https://www.wcewlug.org/" },
   { id: "acses", name: "ACSES", type: "Technical", icon: "https://wceacses.in/favicon.ico", desc: "Association of Computer Science & Engg Students.", link: "https://wceacses.in/" },
-  { id: "sait", name: "SAIT", type: "Technical", icon: "https://wcesait.in/static/media/logo.f053e144a95a4f66453f.png", desc: "Student Association for Information Technology.", link: "https://wcesait.in/" },
-  { id: "elecsa", name: "ELESA", type: "Technical", icon: "https://www.wceelesa.org.in/favicon.ico", desc: "Electronics Engineering Student Association.", link: "https://www.wceelesa.org.in/" },
-  { id: "pace", name: "PACE", type: "Technical", icon: "https://wcepace.org.in/static/media/Logo_pace.e3e236353d25b15ce808.png", desc: "Mechanical and Civil engineering association.", link: "https://wcepace.org.in/" },
-  { id: "tedx", name: "TEDx WCESangli", type: "Strategy", icon: "https://upload.wikimedia.org/wikipedia/commons/2/29/Ted_x_logo.png", desc: "Independent TED events sharing ideas.", link: "https://www.tedxwcesangli.com/" },
-  { id: "artcircle", name: "Art Circle", type: "Cultural", icon: "https://www.wceartcircle.in/static/media/ac_logo.6e300185e4ea759fa308.png", desc: "The soul of WCE creativity.", link: "https://www.wceartcircle.in/" },
-  { id: "rotaract", name: "Rotaract Club of WCE", type: "Social", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Rotaract_logo.svg/1200px-Rotaract_logo.svg.png", desc: "Dedicated to social service and outreach.", link: "https://www.rotaractwce.org/" }
+  { id: "softa", name: "SOFTA", type: "Technical", icon: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=100", desc: "Students' Organization For Technical Activities.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "mesa", name: "MESA", type: "Technical", icon: "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&q=80&w=100", desc: "Mechanical Engineering Students Association.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "eesa", name: "EESA", type: "Technical", icon: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=100", desc: "Electrical Engineering Students Association.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" },
+  { id: "elesa", name: "ELESA", type: "Technical", icon: "https://www.wceelesa.org.in/favicon.ico", desc: "Electronics Engineering Student Association.", link: "https://www.wceelesa.org.in/" },
+  { id: "pace", name: "PACE", type: "Technical", icon: "https://wcepace.org.in/static/media/Logo_pace.e3e236353d25b15ce808.png", desc: "Professional Association of Civil Engineers.", link: "https://wcepace.org.in/" },
+  { id: "artcircle", name: "Art Circle", type: "Cultural", icon: "https://www.wceartcircle.in/static/media/ac_logo.6e300185e4ea759fa308.png", desc: "The soul of WCE creativity and cultural heritage.", link: "https://www.wceartcircle.in/" },
+  { id: "rotaract", name: "Rotaract WCE", type: "Social", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Rotaract_logo.svg/1200px-Rotaract_logo.svg.png", desc: "Dedicated to social service and outreach.", link: "https://www.rotaractwce.org/" },
+  { id: "nss", name: "NSS WCE", type: "Social", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Logo_of_the_National_Service_Scheme.svg/1200px-Logo_of_the_National_Service_Scheme.svg.png", desc: "National Service Scheme - Not Me, But You.", link: "https://walchandsangli.ac.in/campus-life/student-clubs/" }
 ];
 
 const ClubsView = () => `
@@ -64,7 +65,7 @@ ClubsView.init = () => {
         f.style.color = 'var(--primary)';
         f.style.border = '2px solid var(--primary)';
       });
-      
+
       const target = e.target;
       target.classList.add('active');
       target.style.background = 'var(--primary)';
@@ -72,7 +73,7 @@ ClubsView.init = () => {
       target.style.border = 'none';
 
       const type = target.getAttribute('data-filter');
-      
+
       cards.forEach(card => {
         if (type === 'All' || card.getAttribute('data-type').includes(type) || (type === "Strategy" && card.getAttribute('data-type') === "Social")) {
           card.style.display = 'flex';

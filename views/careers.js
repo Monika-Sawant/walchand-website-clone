@@ -53,12 +53,40 @@ const CareersView = () => `
     </div>
 
     <!-- Bottom CDC Breakdown -->
-    <div class="fade-in" style="background:linear-gradient(to right, rgba(2,3,129,0.05), transparent); border-left:4px solid var(--primary); padding:2rem; border-radius:8px;">
+    <div class="fade-in" style="background:linear-gradient(to right, rgba(2,3,129,0.05), transparent); border-left:4px solid var(--primary); padding:2rem; border-radius:8px; margin-bottom:4rem;">
        <h3 style="color:var(--primary); margin-bottom:1rem;">The CDC Architecture</h3>
        <p style="color:var(--text-dark); line-height:1.6;">
           Our Career Development Cell operates in multiple phases ensuring every pre-final year student acquires robust industrial training algorithms. The Cell functions distinctly into: <b>Internship Tracking</b> (allowing students 6-Months industrial stints), <b>Higher Education Prep</b> (facilitating GATE/GRE environments), and immense <b>Corporate Trainings</b> focusing on aptitude, coding culture, and deep emotional intelligence algorithms.
        </p>
     </div>
+
+    <!-- Recruiters Section (Requested 30+ Brands) -->
+    <div class="fade-in" style="margin-top:2rem;">
+        <h3 style="text-align:center; margin-bottom:2rem; color:var(--primary); font-size:1.8rem;">Global Recruiting Partners</h3>
+        <div class="recruiters-scroller" style="overflow:hidden; white-space:nowrap; padding:20px 0; background:white; border-radius:20px; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+            <div class="recruiters-track" style="display:inline-block; animation: scroll 60s linear infinite;">
+                <!-- 30+ Brands - Each repeated for seamless loop -->
+                ${['google', 'amazon', 'microsoft', 'nvidia', 'goldmansachs', 'hsbc', 'ibm', 'servicenow', 'seagate', 'deloitte', 'accenture', 'tata', 'wipro', 'infosys', 'salesforce', 'schneiderelectric', 'siemens', 'cadence', 'adani', 'pubmatic', 'snowflake', 'veritas', 'citibank', 'whirlpool', 'bajaj', 'mahindra', 'jll', 'bentley', 'semtech', 'druva'].map(brand => `
+                    <div style="display:inline-flex; align-items:center; justify-content:center; width:150px; height:80px; margin:0 25px; vertical-align:middle;">
+                        <img src="https://cdn.simpleicons.org/${brand}" style="max-width:100%; max-height:40px; filter: grayscale(1) opacity(0.6); transition: all 0.3s;" onmouseover="this.style.filter='grayscale(0) opacity(1)'; this.style.transform='scale(1.1)';" onmouseout="this.style.filter='grayscale(1) opacity(0.6)'; this.style.transform='scale(1)';">
+                    </div>
+                `).join('')}
+                <!-- Duplicate for seamless loop -->
+                ${['google', 'amazon', 'microsoft', 'nvidia', 'goldmansachs', 'hsbc', 'ibm', 'servicenow', 'seagate', 'deloitte', 'accenture', 'tata', 'wipro', 'infosys', 'salesforce', 'schneiderelectric', 'siemens', 'cadence', 'adani', 'pubmatic', 'snowflake', 'veritas', 'citibank', 'whirlpool', 'bajaj', 'mahindra', 'jll', 'bentley', 'semtech', 'druva'].map(brand => `
+                    <div style="display:inline-flex; align-items:center; justify-content:center; width:150px; height:80px; margin:0 25px; vertical-align:middle;">
+                        <img src="https://cdn.simpleicons.org/${brand}" style="max-width:100%; max-height:40px; filter: grayscale(1) opacity(0.6);">
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+    </style>
 
   </div>
 `;
@@ -68,7 +96,7 @@ CareersView.init = () => {
     const pieCanvas = document.getElementById('placementPieChart');
     const barCanvas = document.getElementById('packageBarChart');
 
-    if(pieCanvas && window.Chart) {
+    if (pieCanvas && window.Chart) {
         new Chart(pieCanvas, {
             type: 'doughnut',
             data: {
@@ -96,26 +124,31 @@ CareersView.init = () => {
         });
     }
 
-    if(barCanvas && window.Chart) {
+    if (barCanvas && window.Chart) {
         new Chart(barCanvas, {
             type: 'bar',
             data: {
-                labels: ['CSE', 'IT', 'Electronics', 'Electrical', 'Mechanical', 'Civil'],
+                labels: ['CSE', 'IT', 'Electronics', 'Electrical', 'Mechanical', 'Civil', 'R&A', 'AI/ML'],
                 datasets: [{
                     label: 'Avg Package (LPA)',
-                    data: [16.5, 14.2, 10.5, 8.2, 7.5, 6.8],
+                    data: [18.2, 16.5, 12.8, 9.4, 8.8, 7.2, 11.5, 14.8],
                     backgroundColor: '#020381',
-                    borderRadius: 6
+                    borderRadius: 8
+                }, {
+                    label: 'Highest (LPA)',
+                    data: [52.0, 48.0, 32.0, 24.0, 18.0, 15.0, 28.0, 35.0],
+                    backgroundColor: '#FCB900',
+                    borderRadius: 8
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 scales: {
-                    y: { beginAtZero: true }
+                    y: { beginAtZero: true, title: { display: true, text: 'LPA (In Lakhs)' } }
                 },
                 plugins: {
-                    legend: { display: false }
+                    legend: { position: 'top' }
                 }
             }
         });

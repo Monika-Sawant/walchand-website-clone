@@ -40,37 +40,49 @@ const NotFoundView = () => `
   </div>
 `;
 
-export async function navigateTo(path) {
+window.addEventListener('hashchange', () => {
+    const path = window.location.hash.slice(1) || '/';
+    navigateTo(path, false);
+});
+
+export async function navigateTo(path, updateHash = true) {
   const root = document.getElementById('app-root');
   const loading = document.getElementById('loading-screen');
+
+  if (!root) return;
 
   // Show loading screen
   loading.classList.add('active');
 
-  // Update browser history
-  window.history.pushState({}, path, window.location.origin + path);
+  // Update Hash or History
+  if (updateHash) {
+    window.location.hash = path;
+  }
 
   // Minimal delay for smooth view swap
   await new Promise(resolve => setTimeout(resolve, 150));
 
   // Change view
   const lang = localStorage.getItem('selectedLanguage') || 'en';
-  const View = routes[path] || NotFoundView;
-  root.innerHTML = View(lang);
+  const View = routes[path] || routes['/'] || NotFoundView;
+  
+  try {
+      root.innerHTML = View(lang);
+      
+      // Update Sidebar active state
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.remove('active');
+        if (el.dataset.path === path) el.classList.add('active');
+      });
 
-  // Update Sidebar active state
-  document.querySelectorAll('.nav-item').forEach(el => {
-    el.classList.remove('active');
-    if (el.dataset.path === path) el.classList.add('active');
-  });
-
-  // Execute any scripts specific to the view
-  if (View.init) {
-    View.init();
+      // Execute view-specific scripts
+      if (View.init) View.init();
+      
+      window.scrollTo(0, 0);
+  } catch (err) {
+      console.error("Render Error:", err);
+      root.innerHTML = `<div class='container section-py'><h2>Experience Loading Error</h2><p>\${err.message}</p></div>`;
   }
-
-  // Scroll to top
-  window.scrollTo(0, 0);
 
   // Hide loading screen
   loading.classList.remove('active');

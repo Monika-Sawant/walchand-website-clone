@@ -10,6 +10,22 @@ const CampusView = () => `
   </div>
 
   <div class="container section-py">
+    <!-- Infrastructure Video Section (Requested) -->
+    <div class="fade-in" style="margin-bottom:6rem; background:white; padding:3rem; border-radius:30px; box-shadow:0 20px 50px rgba(0,0,0,0.1);">
+        <div class="text-center mb-4">
+            <h2 style="font-size:2.5rem; color:var(--primary); margin-bottom:1rem;">Campus Overview & Infrastructure</h2>
+            <p style="color:var(--text-muted); font-size:1.1rem;">Take a cinematic tour of our 100+ acre autonomous campus legacy.</p>
+        </div>
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:20px; box-shadow:0 15px 35px rgba(0,0,0,0.2);">
+            <iframe 
+                src="https://www.youtube.com/embed/FOf6W9f76aY?autoplay=0&mute=1&loop=1&playlist=FOf6W9f76aY" 
+                style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
     <!-- Navigation Tabs -->
     <div style="display:flex; justify-content:center; gap:10px; margin-bottom:4rem; flex-wrap:wrap;">
         <button class="campus-tab active" onclick="showCampusTab('historical')">📜 Historical Places</button>
@@ -65,12 +81,35 @@ const CampusView = () => `
                 </div>
             </div>
         </div>
+        <div class="grid-3" style="margin-top:2rem;">
+            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
+                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Civil-Engg.jpg" style="width:100%; height:200px; object-fit:cover;">
+                <div style="padding:1.5rem;">
+                    <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Dept. of Civil Engg</h3>
+                    <p style="font-size:0.85rem; color:var(--text-muted);">The oldest dept at WCE with state-of-the-art testing labs.</p>
+                </div>
+            </div>
+            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
+                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Mechanical-Engg.jpg" style="width:100%; height:200px; object-fit:cover;">
+                <div style="padding:1.5rem;">
+                    <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Mechanical Workshops</h3>
+                    <p style="font-size:0.85rem; color:var(--text-muted);">Advanced tool rooms, CAD labs, and automotive research units.</p>
+                </div>
+            </div>
+            <div class="hover-lift glass-effect" style="border-radius:20px; overflow:hidden;">
+                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/CSE.jpg" style="width:100%; height:200px; object-fit:cover;">
+                <div style="padding:1.5rem;">
+                    <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Cyber Security Lab</h3>
+                    <p style="font-size:0.85rem; color:var(--text-muted);">Nurturing cyber security specialists in the CSE/IT wing.</p>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Infrastructure -->
     <div id="tab-infra" class="campus-content-section">
         <h2 style="font-size:2.5rem; margin-bottom:2rem; text-align:center;">Modern Infrastructure</h2>
-        <div class="grid-3">
+        <div class="grid-3" style="margin-bottom:3rem;">
              <div class="glass-effect" style="padding:2rem; border-radius:20px; text-align:center;">
                 <i class="fa-solid fa-wifi" style="font-size:3rem; color:var(--primary); margin-bottom:1rem;"></i>
                 <h3>Campus-wide WiFi</h3>
@@ -83,9 +122,25 @@ const CampusView = () => `
              </div>
              <div class="glass-effect" style="padding:2rem; border-radius:20px; text-align:center;">
                 <i class="fa-solid fa-flask" style="font-size:3rem; color:var(--accent); margin-bottom:1rem;"></i>
-                <h3>Specialized Labs</h3>
-                <p>NABL accredited labs for testing and multidisciplinary research.</p>
+                <h3>NABL Testing Labs</h3>
+                <p>NABL accredited labs for material testing and structural audit research.</p>
              </div>
+        </div>
+        <div class="grid-2">
+            <div class="hover-lift" style="display:flex; background:white; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.05);">
+                <img src="https://walchandsangli.ac.in/wp-content/uploads/2023/12/Playground-WCE.jpg" style="width:250px; height:auto; object-fit:cover;">
+                <div style="padding:2rem;">
+                    <h3 style="color:var(--primary);">Sports Gymkhana</h3>
+                    <p style="color:var(--text-muted);">Massive playing fields for Cricket, Football, and a dedicated indoor sports facility.</p>
+                </div>
+            </div>
+            <div class="hover-lift" style="display:flex; background:white; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.05);">
+                <div style="padding:2rem;">
+                    <h3 style="color:var(--primary);">Boy's & Girl's Hostels</h3>
+                    <p style="color:var(--text-muted);">Safe, well-maintained residential complexes with all essential amenities and mess services.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1555854817-5b2260d1bd6e?auto=format&fit=crop&q=80&w=400" style="width:250px; height:auto; object-fit:cover;">
+            </div>
         </div>
     </div>
 
@@ -120,7 +175,7 @@ const CampusView = () => `
     .campus-tab {
         padding: 12px 25px;
         border: 2px solid var(--border-muted);
-        background: transparent;
+        background: white;
         border-radius: 30px;
         font-weight: 600;
         cursor: pointer;
@@ -152,8 +207,12 @@ CampusView.init = () => {
         document.querySelectorAll('.campus-content-section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.campus-tab').forEach(t => t.classList.remove('active'));
         
-        document.getElementById('tab-' + tabId).classList.add('active');
-        event.target.classList.add('active');
+        var targetSection = document.getElementById('tab-' + tabId);
+        if (targetSection) targetSection.classList.add('active');
+        
+        if (event && event.target) {
+            event.target.classList.add('active');
+        }
     };
 };
 

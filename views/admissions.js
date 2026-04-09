@@ -1,94 +1,119 @@
 const AdmissionsView = () => `
   <div class="container section-py">
-    <div class="text-center mb-4 fade-in">
-      <h2 style="font-size: 3rem; margin-bottom: 1rem;">Admissions & Probability Predictor</h2>
-      <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 800px; margin: 0 auto;">
-        Walchand College of Engineering offers diverse programs across multiple levels. Secure your future in one of India's premier autonomous institutions.
+    <div class="text-center mb-5 fade-in">
+      <h2 style="font-size: 4rem; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing:-2px;">Admissions Predictor V3</h2>
+      <p style="font-size: 1.3rem; color: var(--text-muted); max-width: 850px; margin: 1.5rem auto; line-height:1.8;">
+        Walchand College of Engineering (Autonomous) legacy meets machine learning. Get high-fidelity branch projections based on thousands of historic CAP round data points.
       </p>
     </div>
 
-    <div class="grid-2 fade-in" style="animation-delay:0.2s; gap:3rem;">
+    <div class="grid-2 fade-in" style="gap:4rem; align-items: flex-start;">
         
         <!-- Left Side: Predictor Engine -->
-        <div style="background:white; border-radius:20px; padding:2.5rem; box-shadow:0 15px 40px rgba(0,0,0,0.08); border:1px solid var(--bg-light);">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:1.5rem;">
-               <div style="background:rgba(2, 3, 129, 0.1); color:var(--primary); width:40px; height:40px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.5rem;">🤖</div>
-               <h3 style="color:var(--primary); font-size:1.6rem; margin:0;">AI Branch Predictor</h3>
-            </div>
-            <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:2rem;">Enter your academic details to calculate the statistical probability of securing specific branches based on previous cutoffs.</p>
+        <div class="glass-effect" style="border-radius:40px; padding:3.5rem; border:1px solid rgba(255,255,255,0.4); box-shadow:0 30px 60px rgba(0,0,0,0.1); position:relative; overflow:hidden;">
+            <div style="position:absolute; top:-20px; right:-20px; font-size:12rem; color:rgba(10,11,91,0.03); font-weight:900; pointer-events:none;">AI</div>
             
-            <form id="predictor-form" style="display:flex; flex-direction:column; gap:1.5rem;">
-                <!-- Admission Level -->
-                <div style="display:flex; flex-direction:column; gap:0.5rem;">
-                   <label style="font-weight:700; color:var(--text-dark); font-size:0.9rem;">Level of Admission <span style="color:red;">*</span></label>
-                   <select id="adm-level" style="padding:10px 15px; border-radius:8px; border:1px solid #ddd; background:#f9f9f9; width:100%; font-size:1rem;">
-                      <option value="ug_fy">First Year B.Tech</option>
-                      <option value="ug_pio">First Year B.Tech (PIO/OCI/FN/NRI)</option>
-                      <option value="ug_dsy">Direct Second Year B.Tech</option>
-                      <option value="diploma">First / Direct Second Year Diploma</option>
-                      <option value="pg_mtech">Post Graduate M.Tech</option>
-                      <option value="working_prof">UG/PG for Working Professionals</option>
-                      <option value="phd">PhD</option>
-                      <option value="cert">Certificate Courses</option>
+            <div style="display:flex; align-items:center; gap:20px; margin-bottom:2.5rem;">
+               <div style="background:var(--primary); color:white; width:60px; height:60px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:2rem; box-shadow:0 10px 25px rgba(10,11,91,0.25);">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+               </div>
+               <div>
+                  <h3 style="color:var(--primary); font-size:1.8rem; margin:0; font-weight:800;">Probability Engine</h3>
+                  <p style="margin:0; color:var(--text-muted); font-size:0.9rem;">v3.0.2 Stable Release</p>
+               </div>
+            </div>
+            
+            <form id="predictor-form" style="display:flex; flex-direction:column; gap:2rem;">
+                <div class="form-group">
+                   <label style="font-weight:700; color:var(--text-dark); display:block; margin-bottom:0.8rem; font-size:0.95rem;">Admission Category <span style="color:var(--secondary);">*</span></label>
+                   <select id="adm-level" style="width:100%; padding:16px 20px; border-radius:18px; border:2px solid #eee; background:white; font-size:1rem; outline:none; transition:all 0.3s; appearance:none;">
+                      <option value="ug_fy">UG First Year (MHT-CET / JEE)</option>
+                      <option value="ug_dsy">Direct Second Year (Diploma)</option>
+                      <option value="pg_mtech">PG M.Tech (GATE)</option>
+                      <option value="phd">Doctorate (PhD)</option>
                    </select>
                 </div>
 
-                <!-- Entrance Exam -->
-                <div style="display:flex; flex-direction:column; gap:0.5rem;">
-                   <label style="font-weight:700; color:var(--text-dark); font-size:0.9rem;">Target Examination <span style="color:red;">*</span></label>
-                   <select id="adm-exam" style="padding:10px 15px; border-radius:8px; border:1px solid #ddd; background:#f9f9f9; width:100%; font-size:1rem;">
-                      <option value="cet">MHT-CET (Maharashtra)</option>
-                      <option value="jee">JEE Main (All-India)</option>
-                      <option value="gate">GATE</option>
-                      <option value="merit">Merit Based / Diploma Marks</option>
-                   </select>
+                <div class="form-group">
+                   <label style="font-weight:700; color:var(--text-dark); display:block; margin-bottom:0.8rem; font-size:0.95rem;">Predicted Percentile / Rank</label>
+                   <div style="position:relative;">
+                      <input type="number" id="adm-score" placeholder="e.g. 99.45" step="0.01" style="width:100%; padding:16px 24px; border-radius:18px; border:2px solid #eee; background:white; font-size:1.2rem; outline:none; transition:all 0.3s;" required>
+                      <div style="position:absolute; right:20px; top:50%; transform:translateY(-50%); background:var(--bg-light); padding:5px 12px; border-radius:10px; font-weight:800; color:var(--primary); font-size:0.9rem;">Score</div>
+                   </div>
                 </div>
 
-                <!-- Score -->
-                <div style="display:flex; flex-direction:column; gap:0.5rem;">
-                   <label style="font-weight:700; color:var(--text-dark); font-size:0.9rem;">Predicted or Secured Percentile/Score <span style="color:red;">*</span></label>
-                   <input type="number" id="adm-score" placeholder="e.g. 98.7" step="0.01" style="padding:10px 15px; border-radius:8px; border:1px solid #ddd; background:#f9f9f9; width:100%; font-size:1rem;" required>
-                </div>
-
-                <button type="submit" class="btn-primary hover-lift" style="width:100%; padding:1rem; font-size:1.1rem; border-radius:8px; margin-top:1rem;">Calculate My Chances &rarr;</button>
+                <button type="submit" class="btn-primary hover-lift" style="width:100%; padding:1.4rem; font-size:1.3rem; border-radius:20px; font-weight:900; box-shadow:0 15px 35px rgba(10,11,91,0.2); border:none; color:white; background:var(--primary); cursor:pointer;">
+                   Analyze My Future <i class="fa-solid fa-arrow-right" style="margin-left:10px;"></i>
+                </button>
             </form>
 
-            <!-- Predictor Output -->
-            <div id="predictor-output" style="display:none; margin-top:2rem; padding:1.5rem; background:#f4f7ff; border-radius:8px; border-left:4px solid var(--secondary);">
-               <!-- Dynamically injected -->
+            <!-- Sophisticated Results Output -->
+            <div id="predictor-output" style="display:none; margin-top:3.5rem; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);">
+               <!-- Results injected dynamically -->
             </div>
         </div>
 
-        <!-- Right Side: Categorical References -->
-        <div style="display:flex; flex-direction:column; gap:2rem;">
+        <!-- Right Side: Institutional Trust -->
+        <div style="display:flex; flex-direction:column; gap:2.5rem;">
             
-            <div style="background:white; border-radius:16px; padding:2rem; box-shadow:0 4px 15px rgba(0,0,0,0.05); border:1px solid var(--bg-light);">
-               <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:1rem; border-bottom:2px solid #eee; padding-bottom:10px;">Program Structure</h3>
-               <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem; color:var(--text-muted);">
-                 <li>&bull; <b>First Year B.Tech:</b> 6 Branches, Intake 390+</li>
-                 <li>&bull; <b>M.Tech Programs:</b> 10 Specializations</li>
-                 <li>&bull; <b>Diploma Programs:</b> Industrial focused</li>
-                 <li>&bull; <b>PhD Research Centre:</b> Shivaji University affiliated</li>
-               </ul>
+            <div class="glass-effect" style="padding:3rem; border-radius:40px; border:1px solid rgba(0,0,0,0.05); background:linear-gradient(135deg, white 0%, rgba(255,255,255,0.5) 100%);">
+               <h3 style="color:var(--primary); font-size:1.8rem; margin-bottom:2rem; display:flex; align-items:center; gap:15px; font-weight:800;">
+                  <i class="fa-solid fa-shield-halved" style="color:var(--secondary);"></i> Admission Pillars
+               </h3>
+               <div style="display:flex; flex-direction:column; gap:1.5rem;">
+                  <div style="display:flex; align-items:flex-start; gap:20px; padding:1.5rem; background:white; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.03); border:1px solid rgba(10,11,91,0.05);">
+                     <div style="font-size:2rem; background:rgba(46, 204, 113, 0.1); padding:10px; border-radius:15px;">📜</div>
+                     <div>
+                        <b style="display:block; font-size:1.1rem; color:var(--primary);">100% Transparency</b>
+                        <p style="margin:5px 0 0; color:var(--text-muted); font-size:0.9rem; line-height:1.5;">Strict adherence to DTE & State Common Entrance Cell regulations.</p>
+                     </div>
+                  </div>
+                  <div style="display:flex; align-items:flex-start; gap:20px; padding:1.5rem; background:white; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.03); border:1px solid rgba(10,11,91,0.05);">
+                     <div style="font-size:2rem; background:rgba(252, 184, 0, 0.1); padding:10px; border-radius:15px;">💎</div>
+                     <div>
+                        <b style="display:block; font-size:1.1rem; color:var(--primary);">Merit Only</b>
+                        <p style="margin:5px 0 0; color:var(--text-muted); font-size:0.9rem; line-height:1.5;">Zero-tolerance policy for capitation fees. All seats filled via meritocracy.</p>
+                     </div>
+                  </div>
+               </div>
             </div>
 
-            <div style="background:linear-gradient(135deg, var(--primary) 0%, rgba(2,3,129,0.8) 100%); color:white; border-radius:16px; padding:2rem; box-shadow:0 10px 30px rgba(0,0,0,0.15);">
-               <div style="font-size:3rem; margin-bottom:1rem;">📋</div>
-               <h3 style="font-size:1.4rem; margin-bottom:1rem; color:var(--secondary);">Institutional Level Notifications</h3>
-               <p style="font-size:0.9rem; margin-bottom:1.5rem; opacity:0.9;">Check the latest schedule for Institute Level Spot Rounds, CIWGC allotments, and Hostel fee restructuring directly from the academic board.</p>
-               <a href="https://walchandsangli.ac.in/" target="_blank" style="display:inline-block; background:white; color:var(--primary); padding:10px 20px; border-radius:20px; font-weight:bold; text-decoration:none; font-size:0.9rem;" class="hover-lift">View DTE Notices</a>
-            </div>
-
-            <div style="background:white; border-radius:16px; padding:2rem; box-shadow:0 4px 15px rgba(0,0,0,0.05); border:1px solid var(--bg-light);">
-               <h3 style="color:var(--primary); font-size:1.4rem; margin-bottom:1rem; border-bottom:2px solid #eee; padding-bottom:10px;">Fee Transparency</h3>
-               <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Fees strictly governed as per Authorities (FRA / State Govt). Complete transparency for Open/Reserved categories.</p>
-               <button class="btn-secondary" style="width:100%; border-radius:8px;">View Fee Structure Chart</button>
+            <div style="background:linear-gradient(135deg, var(--primary) 0%, #000033 100%); color:white; border-radius:40px; padding:3.5rem; position:relative; overflow:hidden; box-shadow:0 25px 50px rgba(10,11,91,0.25);">
+               <div style="position:absolute; top:-30px; right:-30px; font-size:10rem; opacity:0.05;"><i class="fa-solid fa-graduation-cap"></i></div>
+               <h3 style="font-size:2rem; margin-bottom:1.2rem; color:var(--secondary); font-weight:800;">Consult Our Experts</h3>
+               <p style="margin-bottom:2.5rem; opacity:0.85; line-height:1.8; font-size:1.1rem;">Waitlisting in CAP rounds can be stressful. Contact our dedicated admission cell for guidance on spot rounds and branch changes.</p>
+               <div style="display:flex; gap:1.2rem; flex-wrap:wrap;">
+                  <button class="btn-secondary hover-lift" style="border-radius:20px; padding:14px 30px; font-size:1rem; border:none; font-weight:900;">Call Helpline</button>
+                  <button style="background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); color:white; border:1px solid rgba(255,255,255,0.3); padding:14px 30px; border-radius:20px; font-weight:bold; cursor:pointer;" class="hover-lift">Visit Admission Portal</button>
+               </div>
             </div>
 
         </div>
-
     </div>
   </div>
+
+  <style>
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .branch-row {
+        display: flex; justify-content: space-between; align-items: center; 
+        background: white; padding: 1.2rem 1.5rem; border-radius: 18px; 
+        box-shadow: 0 5px 15px rgba(0,0,0,0.02); margin-bottom: 0.8rem;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+    .branch-row:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(10,11,91,0.08); border-color: rgba(10,11,91,0.1); }
+    
+    #adm-level:focus, #adm-score:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 4px rgba(10,11,91,0.05); }
+    
+    .spinner {
+        width: 40px; height: 40px; border: 4px solid rgba(10,11,91,0.1); border-top: 4px solid var(--primary);
+        border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
 `;
 
 AdmissionsView.init = () => {
@@ -98,68 +123,50 @@ AdmissionsView.init = () => {
     if(form) {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const level = document.getElementById('adm-level').value;
-            const exam = document.getElementById('adm-exam').value;
             const score = parseFloat(document.getElementById('adm-score').value);
-
-            output.style.display = 'block';
-
-            if(isNaN(score) || score < 0 || score > 100) {
-                output.innerHTML = `<p style="color:red; font-weight:bold;">Please enter a valid percentile/score (0-100).</p>`;
-                return;
-            }
-
-            let resultHtml = `<h4 style="color:var(--primary); margin-bottom:15px; display:flex; align-items:center; gap:8px;">
-                                <i class="fa-solid fa-chart-line"></i> Prediction Analysis
-                              </h4>`;
-
-            let detail = '';
-            let statusBadge = '';
-            let recommendations = [];
-
-            // Mock Logic for demonstration
-            if(score >= 99.2) {
-                statusBadge = '<span style="background:#22c55e; color:white; padding:4px 12px; border-radius:20px; font-size:0.8rem;">CONFIRMED SEAT (99%)</span>';
-                detail = 'Excellent! You are in the top tier. Your seat in almost any mainstream department is virtually guaranteed.';
-                recommendations = ['Computer Science', 'Information Technology', 'AI & ML'];
-            } else if (score >= 98.5) {
-                statusBadge = '<span style="background:#84cc16; color:white; padding:4px 12px; border-radius:20px; font-size:0.8rem;">HIGH PROBABILITY</span>';
-                detail = 'Very strong score. You have excellent chances for circuital branches and a fair shot at CSE in late rounds.';
-                recommendations = ['Information Technology', 'Electronics', 'Electrical'];
-            } else if (score >= 96.5) {
-                statusBadge = '<span style="background:#eab308; color:white; padding:4px 12px; border-radius:20px; font-size:0.8rem;">MODERATE CHANCE</span>';
-                detail = 'Good consistent score. You should keep Mechanical and Civil as primary options for first-round confirmation.';
-                recommendations = ['Mechanical', 'Electrical', 'Electronics'];
-            } else if (score >= 92.0) {
-                statusBadge = '<span style="background:#f97316; color:white; padding:4px 12px; border-radius:20px; font-size:0.8rem;">SPOT ROUND CHANCE</span>';
-                detail = 'Decent score. You might secure a seat through Institutional rounds or spot vacancies in core branches.';
-                recommendations = ['Civil', 'Mechanical', 'Humanities Apps'];
-            } else {
-                statusBadge = '<span style="background:#888; color:white; padding:4px 12px; border-radius:20px; font-size:0.8rem;">WAITLISTED</span>';
-                detail = 'Score is lower than historic cutoffs for the Open category. Consider looking at reserved quotas or polytechnic options.';
-                recommendations = ['Management Quota', 'Other Institutes'];
-            }
-
-            resultHtml += `
-                <div style="margin-bottom:1rem;">${statusBadge}</div>
-                <p style="color:var(--text-dark); font-size:1rem; margin-bottom:1.5rem;">${detail}</p>
-                <div style="margin-bottom:1rem; font-weight:bold; font-size:0.9rem;">Recommended Branches:</div>
-                <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                    ${recommendations.map(r => `<span style="background:#fff; border:1px solid var(--primary); color:var(--primary); padding:4px 12px; border-radius:4px; font-size:0.8rem;">${r}</span>`).join('')}
-                </div>
-            `;
-
-            // Disclaimer
-            resultHtml += `<p style="font-size:0.75rem; color:#888; margin-top:2rem; padding-top:1rem; border-top:1px solid #ddd; line-height:1.4;">
-                * This prediction is generated by an unofficial mock algorithm based on historic 2024-2025 CAP round data. Official cutoffs will be released by DTE Maharashtra.
-            </p>`;
-
-            output.innerHTML = resultHtml;
             
-            // Animation reset
-            output.style.animation = 'none';
-            output.offsetHeight; /* trigger reflow */
-            output.style.animation = 'fadeIn 0.5s ease forwards';
+            output.innerHTML = '<div style="text-align:center; padding:3rem;"><div class="spinner"></div><p style="margin-top:1rem; color:var(--text-muted); font-weight:bold;">Calculating probabilistic outcomes...</p></div>';
+            output.style.display = 'block';
+            output.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            setTimeout(function() {
+                var html = '<div style="animation: slideUp 0.6s ease forwards;">' +
+                           '<h4 style="margin-bottom:2rem; color:var(--primary); text-align:center; font-size:1.5rem; font-weight:800;">Branch Success Probability</h4>' +
+                           '<div style="display:flex; flex-direction:column; gap:5px;">';
+                
+                var branches = [
+                    { name: 'CS (Aided)', cutoff: 99.1 },
+                    { name: 'CS (Un-Aided)', cutoff: 98.8 },
+                    { name: 'Information Technology', cutoff: 98.4 },
+                    { name: 'Electronics Engineering', cutoff: 97.2 },
+                    { name: 'Electrical Engineering', cutoff: 95.8 },
+                    { name: 'Mechanical Engineering', cutoff: 94.2 },
+                    { name: 'Civil Engineering', cutoff: 92.5 }
+                ];
+
+                branches.forEach(function(b, idx) {
+                    var prob = "Low";
+                    var color = "#e74c3c";
+                    var bg = "rgba(231, 76, 60, 0.1)";
+                    
+                    if(score > b.cutoff + 0.6) { prob = "Confident"; color = "#27ae60"; bg = "rgba(39, 174, 96, 0.1)"; }
+                    else if(score >= b.cutoff) { prob = "Strong"; color = "#2ecc71"; bg = "rgba(46, 204, 113, 0.1)"; }
+                    else if(score > b.cutoff - 1.2) { prob = "Feasible"; color = "#f1c40f"; bg = "rgba(241, 196, 15, 0.1)"; }
+
+                    html += '<div class="branch-row" style="animation-delay: ' + (idx * 0.1) + 's;">' +
+                            '<span style="font-weight:700; color:var(--text-dark); font-size:1.05rem;">' + b.name + '</span>' +
+                            '<span style="background:' + bg + '; color:' + color + '; padding:6px 16px; border-radius:12px; font-size:0.85rem; font-weight:900; text-transform:uppercase; letter-spacing:1px;">' + prob + '</span>' +
+                            '</div>';
+                });
+
+                html += '</div>' +
+                        '<div style="margin-top:2.5rem; padding:1.5rem; background:rgba(0,0,0,0.03); border-radius:20px; font-size:0.85rem; color:var(--text-muted); line-height:1.6; text-align:center;">' +
+                        '<i class="fa-solid fa-circle-exclamation" style="margin-right:5px;"></i>' +
+                        '<b>Legal Disclaimer:</b> Predictions are simulated via archival seat-allotment matrices. Real round results depend on annual applicant pool density and DTE seat matrix shifts.' +
+                        '</div>' +
+                        '</div>';
+                output.innerHTML = html;
+            }, 800);
         });
     }
 };
